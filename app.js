@@ -27,6 +27,8 @@ if ('development' == app.get('env')) {
   app.use(express.errorHandler());
 }
 
+APP_ROOT = __dirname;
+
 app.get('/', routes.index);
 app.all('/api', routes.api);
 
