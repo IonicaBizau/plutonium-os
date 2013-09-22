@@ -6,7 +6,8 @@
 
         var $windowBar = $("<div>").addClass("window-bar");
         var $buttons = $("<div>").addClass("window-buttons");
-        $buttons.append("<i class='icon-remove'></i>");
+        var $close = $("<i class='icon-remove'></i>");
+        $buttons.append($close);
         // TODO Window buttons
         $windowBar.append($buttons);
 
@@ -20,7 +21,16 @@
         $newWindow.append($windowBar);
         $newWindow.append($windowBody);
 
-        $newWindow.draggable();
+        $newWindow.draggable({
+            handle: $title
+        });
+
+        $newWindow.resizable({
+            maxHeight: options.maxHeight,
+            maxWidth: options.maxWidth,
+            minHeight: options.minHeight,
+            minWidth: options.minWidth
+        });
 
         var objToReturn = {
             setTitle: function (newTitle) {
@@ -34,13 +44,17 @@
             show: function () {
                 // TODO To body?
                 $newWindow.appendTo("body");
+                $newWindow.hide().fadeIn();
                 return objToReturn;
             },
-            remove: function () {
-                // TODO Animation
-                $newWindow.remove();
+            close: function () {
+                $newWindow.fadeOut(function () {
+                    $newWindow.remove();
+                });
             }
         };
+
+        $close.on("click", objToReturn.close);
 
         return objToReturn;
     };
