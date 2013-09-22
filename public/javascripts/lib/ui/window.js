@@ -1,21 +1,36 @@
 (function (window) {
 
     window.kindly_os = window.kindly_os || {};
-    window.kindly_os.KindlyWindow = function (options) {
-        var $newWindow = $("<div>").addClass("kindly-window");
+    window.kindly_os.config = window.kindly_os.config || {};
+    window.kindly_os.config.kindly_window = {
+        zIndexes: {
+            active: 1002,
+            inactive: 1001
+        },
+        classes: {
+            win: "kindly-window",
+            winBar: "window-bar",
+            winButtons: "window-buttons",
+            winTitle: "window-title",
+            winBody: "window-body"
+        }
+    };
 
-        var $windowBar = $("<div>").addClass("window-bar");
-        var $buttons = $("<div>").addClass("window-buttons");
+    window.kindly_os.KindlyWindow = function (options) {
+        var $newWindow = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.win);
+
+        var $windowBar = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.winBar);
+        var $buttons = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.winButtons);
         var $close = $("<i class='icon-remove'></i>");
         $buttons.append($close);
         // TODO Window buttons
         $windowBar.append($buttons);
 
-        var $title = $("<div>").addClass("window-title");
+        var $title = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.winTitle);
         $title.html(options.title);
         $windowBar.append($title);
 
-        var $windowBody = $("<div>").addClass("window-body");
+        var $windowBody = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.winBody);
         $windowBody.html(options.body);
 
         $newWindow.append($windowBar);
@@ -51,10 +66,17 @@
                 $newWindow.fadeOut(function () {
                     $newWindow.remove();
                 });
+                return objToReturn;
+            },
+            activate: function () {
+                $("." + window.kindly_os.config.kindly_window.classes.win).css("z-index", window.kindly_os.config.kindly_window.zIndexes.inactive);
+                $newWindow.css("z-index", window.kindly_os.config.kindly_window.zIndexes.active);
+                return objToReturn;
             }
         };
 
         $close.on("click", objToReturn.close);
+        $newWindow.on("mousedown", objToReturn.activate);
 
         return objToReturn;
     };
