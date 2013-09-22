@@ -7,7 +7,7 @@
             body: "Test lorem ipsum",
         });
 
-        $newWindow.show();
+        $newWindow.show().activate();
     };
 
 })(window);
