@@ -12,6 +12,7 @@
 
         var $title = $("<div>").addClass("window-title");
         $title.html(options.title);
+        $windowBar.append($title);
 
         var $windowBody = $("<div>").addClass("window-body");
         $windowBody.html(options.body);

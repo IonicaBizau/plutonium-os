@@ -4,6 +4,7 @@
     $.contextMenu({
         selector: 'body',
         callback: function(key, options) {
+            debugger;
             window.kindly_os.model(key);
         },
         items: {
