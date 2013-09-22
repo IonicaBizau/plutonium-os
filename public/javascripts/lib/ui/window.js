@@ -20,6 +20,8 @@
         $newWindow.append($windowBar);
         $newWindow.append($windowBody);
 
+        $newWindow.draggable();
+
         var objToReturn = {
             setTitle: function (newTitle) {
                 $title.html(newTitle);

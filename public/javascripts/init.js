@@ -2,7 +2,7 @@
     function init () {
 
         var scriptsToLoad = [
-            "/jQuery-contextMenu/jquery.ui.position.js",
+            "/javascripts/jquery-ui.js",
             "/jQuery-contextMenu/jquery.contextMenu.js",
             "/javascripts/lib/commands.js",
             "/javascripts/lib/model.js",
