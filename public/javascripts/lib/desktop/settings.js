@@ -8,6 +8,23 @@
         });
 
         $newWindow.show().activate();
+        var $body = $("<div>").addClass("backgrounds");
+        $.ajax({
+            type:"post",
+            url: "/api",
+            data: {command: "getFilesFromDirectory", directory: "/images/backgrounds"},
+            success: function (data) {
+                var backgrounds = JSON.parse(data).output;
+                for (var i = 0; i < backgrounds.length; ++i) {
+                    var $background = $("<div>").addClass("background");
+                    var $img = $("<img>");
+                    $img.attr("src", backgrounds[i]);
+                    $background.append($img);
+                    $body.append($background);
+                }
+                $newWindow.setBody($body);
+            }
+        });
     };
 
 })(window);
