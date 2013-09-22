@@ -18,10 +18,14 @@
                 for (var i = 0; i < backgrounds.length; ++i) {
                     var $background = $("<div>").addClass("background");
                     var $img = $("<img>");
-                    $img.attr("src", backgrounds[i]);
+                    $img.attr("src", "/small/" + backgrounds[i]);
                     $background.append($img);
                     $body.append($background);
                 }
+
+                $(".background img").on("click", function () {
+                    $("body").css("background", "url('" + $(this).attr("src").substrnig(6) + "')");
+                });
                 $newWindow.setBody($body);
             }
         });
