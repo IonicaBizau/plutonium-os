@@ -9,6 +9,21 @@
 
         $newWindow.show().activate();
         var $body = $("<div>").addClass("backgrounds");
+
+        $(document).on("click", ".background img", function () {
+            var url = $(this).attr("src");
+            var $newWallpaper = $("<img>").addClass("wallpaper");
+            var $desktop = $(".desktop");
+            $desktop.stop(true).animate({ opacity: 0 }, function () {
+            $newWallpaper.attr("src", url.substring(7));
+                $newWallpaper.on("load", function () {
+                    $desktop.stop(true).animate({opacity: 1});
+                });
+                $desktop.empty();
+                $desktop.append($newWallpaper);
+            });
+        });
+
         $.ajax({
             type:"post",
             url: "/api",
@@ -23,9 +38,6 @@
                     $body.append($background);
                 }
 
-                $(".background img").on("click", function () {
-                    $("body").css("background", "url('" + $(this).attr("src").substrnig(6) + "')");
-                });
                 $newWindow.setBody($body);
             }
         });

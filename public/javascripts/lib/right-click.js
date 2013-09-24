@@ -2,7 +2,7 @@
 
     window.kindly_os = window.kindly_os || {};
     $.contextMenu({
-        selector: 'body',
+        selector: '.desktop',
         callback: function(key, options) {
             window.kindly_os.model(key);
         },

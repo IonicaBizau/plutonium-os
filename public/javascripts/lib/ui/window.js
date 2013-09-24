@@ -57,8 +57,7 @@
                 return objToReturn;
             },
             show: function () {
-                // TODO To body?
-                $newWindow.appendTo("body");
+                $newWindow.appendTo(".window-view");
                 $newWindow.hide().fadeIn();
                 return objToReturn;
             },

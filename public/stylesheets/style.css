@@ -5,8 +5,23 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: #690000;
-  -webkit-user-select: none;
+}
+
+.desktop, .window-view {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+.desktop {
+    z-index: 927;
+    background-color: #690000;
+}
+
+.desktop .wallpaper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
 }
 
 /* top bar */
