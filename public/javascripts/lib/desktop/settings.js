@@ -5,6 +5,11 @@
         var $newWindow = new kindly_os.KindlyWindow({
             title: "Desktop Settings",
             body: "Test lorem ipsum",
+            minWidth: 840,
+            maxWidth: 840,
+            minHeight: 530,
+            hPosition: "center",
+            vPosition: "center"
         });
 
         $newWindow.show().activate();

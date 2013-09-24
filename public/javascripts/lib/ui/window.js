@@ -47,6 +47,14 @@
             minWidth: options.minWidth
         });
 
+        if (options.minWidth) {
+            $newWindow.width(options.minWidth);
+        }
+
+        if (options.minHeight) {
+            $newWindow.height(options.minHeight);
+        }
+
         var objToReturn = {
             setTitle: function (newTitle) {
                 $title.html(newTitle);
@@ -71,8 +79,36 @@
                 $("." + window.kindly_os.config.kindly_window.classes.win).css("z-index", window.kindly_os.config.kindly_window.zIndexes.inactive);
                 $newWindow.css("z-index", window.kindly_os.config.kindly_window.zIndexes.active);
                 return objToReturn;
+            },
+            setPosition: function (x, y) {
+                var monitorSize = {
+                    x: $(window).width(),
+                    y: $(window).height()
+                };
+
+                if (x === "center") {
+                    x = "50%";
+                }
+
+                if (y === "center") {
+                    y = "50%";
+                }
+
+                var css = {
+                    top: x || $newWindow.css("top"),
+                    left: y || $newWindow.css("left"),
+                    "margin-left": - $newWindow.width() / 2,
+                    "margin-top": - $newWindow.height() / 2
+                };
+
+                console.log(css, monitorSize);
+                $newWindow.css(css);
             }
         };
+
+        if (options.hPosition || options.vPosition) {
+            objToReturn.setPosition(options.hPosition, options.vPosition);
+        }
 
         $close.on("click", objToReturn.close);
         $newWindow.on("mousedown", objToReturn.activate);
