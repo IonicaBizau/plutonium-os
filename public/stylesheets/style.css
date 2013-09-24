@@ -58,12 +58,12 @@ body {
 }
 
 .kindly-window  .window-bar {
-  color: #000;
-  background: -webkit-linear-gradient(top, #c2c2c2, #8a8a8a);
-  padding: 2px 0;
-  cursor: pointer;
-  border-radius: 4px 4px 0 0;
-  border-bottom: 2px solid #616161;
+    color: #000;
+    background: -webkit-linear-gradient(top, #EEEEEE, #DBDBDB);
+    padding: 2px 0;
+    cursor: pointer;
+    border-radius: 4px 4px 0 0;
+    border-bottom: 2px solid #BDBDBD;
 }
 
 .kindly-window .window-buttons i:hover {
