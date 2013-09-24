@@ -66,11 +66,11 @@
             },
             show: function () {
                 $newWindow.appendTo(".window-view");
-                $newWindow.hide().fadeIn();
+                $newWindow.hide().show({ effect: "drop", direction: "up" });
                 return objToReturn;
             },
             close: function () {
-                $newWindow.fadeOut(function () {
+                $newWindow.hide({ effect: "drop", direction: "up" }, function () {
                     $newWindow.remove();
                 });
                 return objToReturn;
