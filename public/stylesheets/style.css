@@ -56,9 +56,8 @@ body {
 }
 
 .kindly-window .window-buttons {
-  width: 20px;
+  width: 70px;
   float: left;
-  padding: 0 8px;
 }
 
 .kindly-window  .window-bar {
@@ -68,6 +67,10 @@ body {
     cursor: pointer;
     border-radius: 4px 4px 0 0;
     border-bottom: 2px solid #BDBDBD;
+}
+
+.kindly-window .window-bar .window-bar-button {
+    margin-left: 8px;
 }
 
 .kindly-window .window-buttons i:hover {

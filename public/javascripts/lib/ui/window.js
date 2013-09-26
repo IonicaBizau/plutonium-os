@@ -21,9 +21,14 @@
 
         var $windowBar = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.winBar);
         var $buttons = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.winButtons);
+
         var $close = $("<i class='icon-remove'></i>");
-        $buttons.append($close);
-        // TODO Window buttons
+        // TODO WIndow state
+        var $resMin = $("<i class='icon-resize-small'></i>").hide();
+        var $resMax = $("<i class='icon-resize-full'></i>");
+        var $minimize = $("<i class='icon-download-alt'></i>");
+
+        $buttons.append([$close, $resMin, $resMax, $minimize]).children().addClass("window-bar-button");
         $windowBar.append($buttons);
 
         var $title = $("<div>").addClass(window.kindly_os.config.kindly_window.classes.winTitle);
@@ -69,12 +74,43 @@
                 $newWindow.hide().show({ effect: "drop", direction: "up" });
                 return objToReturn;
             },
+            // close window
             close: function () {
                 $newWindow.hide({ effect: "drop", direction: "up" }, function () {
                     $newWindow.remove();
                 });
                 return objToReturn;
             },
+            // resize max
+            resMax: function () {
+                options.windowPosition = {};
+
+                options.windowPosition.width = $newWindow.width();
+                options.windowPosition.height = $newWindow.height();
+                options.windowPosition.top = $newWindow.css("top");
+                options.windowPosition.left = $newWindow.css("left");
+                options.windowPosition.margin = $newWindow.css("margin");
+
+                $newWindow.animate({
+                    width: "100%",
+                    height: "100%",
+                    "top": "18px",
+                    left: "0px",
+                    margin: 0
+                });
+
+                $resMin.show();
+                $resMax.hide();
+                return objToReturn;
+            },
+            // resize min
+            resMin: function () {
+                $newWindow.animate(options.windowPosition || {});
+                $resMin.hide();
+                $resMax.show();
+                return objToReturn;
+            },
+            // acitvate window
             activate: function () {
                 $("." + window.kindly_os.config.kindly_window.classes.win).css("z-index", window.kindly_os.config.kindly_window.zIndexes.inactive);
                 $newWindow.css("z-index", window.kindly_os.config.kindly_window.zIndexes.active);
@@ -110,7 +146,17 @@
             objToReturn.setPosition(options.hPosition, options.vPosition);
         }
 
+        // close
         $close.on("click", objToReturn.close);
+
+        // resize
+        $resMax.on("click", objToReturn.resMax);
+        $resMin.on("click", objToReturn.resMin);
+
+        // minimize
+        $minimize.on("click", objToReturn.minimize);
+
+        // acitvate window on mousedown
         $newWindow.on("mousedown", objToReturn.activate);
 
         return objToReturn;
