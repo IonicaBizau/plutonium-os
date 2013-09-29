@@ -159,6 +159,8 @@
         // acitvate window on mousedown
         $newWindow.on("mousedown", objToReturn.activate);
 
-        return objToReturn;
+        var obj = {};
+        $.extend(obj, $newWindow, objToReturn);
+        return obj;
     };
 })(window);

@@ -8,6 +8,7 @@
             "/javascripts/lib/model.js",
             "/javascripts/lib/right-click.js",
             "/javascripts/lib/desktop/settings.js",
+            "/javascripts/lib/desktop/terminal.js",
             "/javascripts/lib/ui/window.js",
             "/bootstrap/js/bootstrap.min.js"
         ];

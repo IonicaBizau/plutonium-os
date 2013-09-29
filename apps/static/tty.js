@@ -82,7 +82,7 @@ tty.open = function() {
 
   if (open) {
     on(open, 'click', function() {
-      new Window;
+        new Window;
     });
   }
 

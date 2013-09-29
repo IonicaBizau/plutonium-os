@@ -109,3 +109,18 @@ body {
   box-shadow: 0 8px 6px -6px #000;
   border: 1px solid #aaa;
 }
+
+/********************
+ *  Kindly Terminal *
+ ********************/
+.kindly-terminal iframe {
+    width: calc(100% + 14px);
+    height: calc(100% + 10px);
+    border: none;
+    margin: -7px;
+}
+
+.kindly-terminal .window-body {
+    overflow: hidden;
+}
+

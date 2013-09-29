@@ -14,14 +14,6 @@ div {
   margin: 0;
 }
 
-html {
-  background: #fff;
-}
-
-html.dark {
-  background: #333;
-}
-
 html.maximized {
   overflow: hidden;
 }

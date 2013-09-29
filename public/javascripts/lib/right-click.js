@@ -10,6 +10,9 @@
             "desktopSettings": {
                 name: "Desktop settings"
             },
+            "terminal": {
+                name: "Terminal"
+            },
             "sep1": "---------",
             "quit": {
                 name: "Logout"
