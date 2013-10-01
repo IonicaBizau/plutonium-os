@@ -1,0 +1,20 @@
+# Kindly OS Documentation
+
+## The structure of an application
+
+*-------------------------------*
+| Your application              |
+|  - server side                |
+|  - client side                |
+|    * include the Kindly API   |
+|    * your custom scripts      |
+*-------------------------------*
+    |
+    |
+   \|/
+    .
++---------------------------+
+|                           |
+|    KINDLY APPLICATIONS    |
+|                           |
++---------------------------+
