@@ -18,3 +18,5 @@
 |    KINDLY APPLICATIONS    |
 |                           |
 +---------------------------+
+
+chromium-browser --app="file:///home/ionica/test.html"
