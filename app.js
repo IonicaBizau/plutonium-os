@@ -40,6 +40,9 @@ app.all('/login', user.login);
 app.get('/logout', user.logout);
 app.all('/signup', user.signup);
 
+// logged user
+app.get('/user', routes.user);
+
 http.createServer(app).listen(app.get('port'), function () {
   console.log('Express server listening on port ' + app.get('port'));
 });

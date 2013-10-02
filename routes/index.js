@@ -16,3 +16,11 @@ exports.index = function(req, res){
 
     res.render('index', objToRender);
 };
+
+exports.user = function(req, res){
+    // TODO Logged in?
+    var objToRender = {
+    };
+
+    res.render('userview', objToRender);
+};
