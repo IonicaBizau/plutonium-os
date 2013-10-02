@@ -29,6 +29,9 @@ if ('development' == app.get('env')) {
 
 APP_ROOT = __dirname;
 
+// Startup apps
+require ("./lib/startup-apps");
+
 app.get('/', routes.index);
 app.all('/api', routes.api);
 

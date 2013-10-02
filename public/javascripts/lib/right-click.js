@@ -5,13 +5,11 @@
         selector: '.desktop',
         callback: function(key, options) {
             if (key[0] === "%") {
-                // TODO hardcode
-                options.options =  {
-                    port: 5000,
-                    width: 600,
-                    height: 400
-                }
-                window.kindly_os.commands.appStart(options.options);
+
+                $.getJSON("/apps.json", function (data) {
+                    window.kindly_os.commands.appStart(data[key.substring(1)]);
+                });
+
                 return;
             }
             window.kindly_os.model(key);
