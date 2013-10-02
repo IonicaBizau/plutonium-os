@@ -1,0 +1,31 @@
+@import url("/bootstrap/css/bootstrap.min.css");
+@import url("/font-awesome/css/font-awesome.min.css");
+@import url("/jquery-ui/jquery-ui.css");
+
+.jumbotron {
+  margin: 80px 0;
+  text-align: center;
+}
+.jumbotron h1 {
+  font-size: 110px;
+  line-height: 1;
+}
+.jumbotron .lead {
+  font-size: 24px;
+  line-height: 1.25;
+}
+.ml-xs {
+  margin-left: 5px;
+}
+.ml-s {
+  margin-left: 10px;
+}
+.ml-md {
+  margin-left: 20px;
+}
+.ml-l {
+  margin-left: 30px;
+}
+.ml-xl {
+  margin-left: 40px;
+}

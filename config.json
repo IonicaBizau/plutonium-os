@@ -1,0 +1,9 @@
+{
+    "accounts": {
+        "db": "contact_me",
+        "collection": "users",
+        "username": "",
+        "password": "",
+        "host": "localhost"
+    }
+}

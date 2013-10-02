@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  h1= title
+  p(class='lead')= description
+  p(class='lead')
+    | <a class='btn btn-lg btn-primary' href='/signup'><i class="icon-user"></i> Creare cont</a>
+    | <a class='btn btn-lg btn-primary' href='/login'><i class="icon-signin"></i> Autentificare</a>
+    - each suc in success
+      p.alert.alert-success
+          i.icon-ok-circle
+          span.ml-s= suc

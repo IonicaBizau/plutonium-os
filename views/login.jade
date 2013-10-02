@@ -1,0 +1,23 @@
+extends layout_login
+
+block content
+    form.form-horizontal(action="/login", method="POST")
+        fieldset
+            .form-group
+                label.col-md-4.control-label(for='username') Username
+                .col-md-5
+                    input#username.form-control.input-md(name='username', type='text', placeholder='', required='')
+                    span.help-block Enter your username
+            .form-group
+                label.col-md-4.control-label(for='password') Password
+                .col-md-5
+                    input#password.form-control.input-md(name='password', type='password', placeholder='', required='')
+                    span.help-block Enter your password
+            .form-group
+                label.col-md-4.control-label(for='submitbutton')
+                .col-md-4
+                    button#submitbutton.btn.btn-success(type='submit') Ok
+        - each error in errors
+          p.alert.alert-danger
+              i.icon-frown
+              span.ml-s= error
