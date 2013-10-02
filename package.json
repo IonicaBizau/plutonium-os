@@ -1,0 +1,24 @@
+{
+  "name": "contact-me",
+  "version": "0.1.0",
+  "description": "A service that allows you to embed a contact form into your website using a simple embed code.",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express"   : "3.4.0",
+    "jade"      : "*",
+    "mongodb"   : "*",
+    "request"   : "*",
+    "stylus"    : "*"
+  }
+  "keywords": [
+    "contact",
+    "embed",
+    "code"
+  ],
+  "author": "Ionică Bizău <bizauionica@gmail.com>",
+  "license": "The MIT Licence"
+}
