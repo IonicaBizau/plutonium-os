@@ -8,12 +8,10 @@
     "start": "node app.js"
   },
   "dependencies": {
-    "express"   : "3.4.0",
-    "jade"      : "*",
-    "mongodb"   : "*",
-    "request"   : "*",
-    "stylus"    : "*"
-  }
+    "mongodb"       : "*",
+    "node-static"   : "*",
+    "request"       : "*"
+  },
   "keywords": [
     "contact",
     "embed",

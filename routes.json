@@ -1,0 +1,11 @@
+{
+    "/": {
+        "url": "/html/index.html"
+    },
+    "/user/": {
+        "url": "/html/user.html"
+    },
+    "/test/": {
+        "url": "/html/test.html"
+    }
+}

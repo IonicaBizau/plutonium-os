@@ -2,6 +2,31 @@
 @import url("/font-awesome/css/font-awesome.min.css");
 @import url("/jquery-ui/jquery-ui.css");
 
+/*
+ ======================================
+                User
+ ======================================
+ */
+
+body { overflow: hidden; }
+
+.left-container {
+    height: 100%;
+    width: 200px;
+    background: red;
+    display: inline-block;
+    margin: 0;
+}
+.right-container {
+    background: blue;
+    height: 100%;
+    display: inline-block;
+    width: calc(100% - 216px);
+    margin-left: -4px;
+}
+
+/* =============================== */
+
 .jumbotron {
   margin: 80px 0;
   text-align: center;
