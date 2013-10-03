@@ -1,5 +1,58 @@
-<form target="/api/insertSite" method="POST">
-    <input type="text" name="basic.label">
-    <input type="text" name="basic.label">
-    <input type="text" name="basic.label">
+<form class="form-horizontal" action="/api/insertSite" method="POST">
+    <fieldset>
+        <legend>Insert Site</legend>
+
+        <h2>Basic</h2>
+        <div class="form-group">
+            <label class="col-md-4 control-label">Site Label</label>
+            <div class="col-md-6">
+                <input name="basic.label" type="text" class="form-control input-md" required="">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="col-md-4 control-label">Description</label>
+            <div class="col-md-6">
+                <input name="basic.description" type="text" class="form-control input-md">
+            </div>
+        </div>
+
+        <h2>Email Settings</h2>
+        <div class="form-group">
+            <label class="col-md-4 control-label">To</label>
+            <div class="col-md-6">
+                <input name="emailSettings.to" type="text" class="form-control input-md">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-4 control-label">Mandrill API Key</label>
+            <div class="col-md-6">
+                <input name="emailSettings.mandrill.apiKey" type="text" class="form-control input-md">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-4 control-label">Client ID</label>
+            <div class="col-md-6">
+                <input name="emailSettings.mandrill.clientId" type="text" class="form-control input-md">
+            </div>
+        </div>
+
+        <h2>Form</h2>
+        <div class="form-group">
+            <label class="col-md-4 control-label">Fields</label>
+            <div class="col-md-6">
+                <textarea name="form.fields" type="text" class="form-control input-md"></textarea>
+            </div>
+        </div>
+
+        <h2>Security</h2>
+        <div class="form-group">
+            <label class="col-md-4 control-label">Origins</label>
+            <div class="col-md-6">
+                <textarea name="form.security.origins" type="text" class="form-control input-md"></textarea>
+            </div>
+        </div>
+        <button type="submit">+ Add site</button>
+    </fieldset>
 </form>
+
