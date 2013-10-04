@@ -1,9 +1,9 @@
 {
-    "accounts": {
-        "db": "contact_me",
-        "collection": "users",
-        "username": "",
-        "password": "",
+    "sites": {
+        "name": "contact-me",
+        "collection": "sites",
+        "username": "admin",
+        "password": "1234",
         "host": "localhost"
     }
 }
