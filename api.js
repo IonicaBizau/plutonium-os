@@ -8,12 +8,21 @@ var objToExport = {};
  *@                    USER ACCOUTNS                    @
  *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
  */
+
+/*
+ *  Register a new user
+ *  An post request must be made to /api/register with the following form data:
+ *   - email
+ *   - password
+ *   - passowrdRepeat
+ * */
 objToExport[API_ROOT + "register/"] = function (req, res) {
 
     /*
      *  {
-     *      email:      "email",
-     *      password:   "..."
+     *      email:              "email",
+     *      password:           "...",
+     *      passwordRepeat:     "..."
      *  }
      *
      * */
@@ -55,6 +64,12 @@ objToExport[API_ROOT + "register/"] = function (req, res) {
     });
 };
 
+/*
+ *  Register a new user
+ *  An post request must be made to /api/login with the following form data:
+ *   - email
+ *   - password
+ * */
 objToExport[API_ROOT + "login/"] = function (req, res) {
 
     /*
@@ -85,6 +100,8 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
             if (err) { return sendResponse(req, res, err); }
             // found at least one user
             if (!data || !data.length) { return sendResponse(req, res, "Incorrect credentials"); }
+            // and send success response
+            // TODO Session
             sendResponse(req, res, data);
         });
     });
@@ -98,6 +115,9 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
 /*
  * Selects from database the site documents that match to the
  * query sent in req.body
+ *
+ * Authored post request to /api/getSites with the following form data:
+ *  TODO
  * */
 objToExport[API_ROOT + "getSites/"] = function (req, res) {
 
@@ -154,6 +174,19 @@ objToExport[API_ROOT + "getSites/"] = function (req, res) {
 
 /*
  *  Inserts a new site document in the database
+ *  Authored request to /api/insertSite with the following form data:
+ *
+ *  +-----------------------------------+------------+----------+
+ *  | FIELD                             | VALIDATION | REQUIRED |
+ *  +-----------------------------------+------------+----------+
+ *  | - basic.label                     | STRING     | TRUE     |
+ *  | - basic.description               | STRING     | FALSE    |
+ *  | - emailSettings.to                | JSON       | TRUE     |
+ *  | - emailSettings.mandrill.apiKey   | STRING     | TRUE     |
+ *  | - emailSettings.mandrill.clientId | STRING     | TRUE     |
+ *  | - form.fields                     | JSON       | TRUE     |
+ *  | - security.origins                | JSON       | TRUE     |
+ *  +-----------------------------------+------------+----------+
  * */
 objToExport[API_ROOT + "insertSite/"] = function (req, res) {
 
@@ -240,6 +273,9 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
 
 module.exports = objToExport;
 
+/*
+ *  Send response to the client
+ * */
 function sendResponse (req, res, content) {
     // TODO JSON headers
 
@@ -291,6 +327,10 @@ function getFormData(request, response, callback) {
     callback("Post something here.", undefined);
 }
 
+/*
+ *  Returns true if the validation is NOT passed
+ *  and false if the validation IS passed
+ * */
 function isRequired (value) {
     if (["", undefined].indexOf(value) > -1) {
         return true;
@@ -298,6 +338,10 @@ function isRequired (value) {
     return false;
 }
 
+/*
+ *  Finds value in object using dot notation
+ *
+ * */
 function findValue (parent, dotNot) {
 
     if (!dotNot) return undefined;
