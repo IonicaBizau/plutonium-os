@@ -5,5 +5,12 @@
         "username": "admin",
         "password": "1234",
         "host": "localhost"
+    },
+    "users": {
+        "name": "contact-me",
+        "collection": "users",
+        "username": "admin",
+        "password": "1234",
+        "host": "localhost"
     }
 }

@@ -4,6 +4,97 @@ var qs = require('querystring');
 var API_ROOT = "/api/"
 var objToExport = {};
 
+/*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ *@                    USER ACCOUTNS                    @
+ *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ */
+objToExport[API_ROOT + "register/"] = function (req, res) {
+
+    /*
+     *  {
+     *      email:      "email",
+     *      password:   "..."
+     *  }
+     *
+     * */
+    getFormData(req, function (err, formData) {
+        // handle errors
+        if (err) { return sendResponse(req, res, err); }
+        // password don't match
+        if (formData.password !== formData.passwordRepeat) {
+            return sendResponse(req, res, "Passwords don't match.");
+        }
+
+        // prepare the document to insert
+        var userToInsert = {
+            email:      formData["email"],
+            password:   formData["password"]
+        };
+
+        // verify email and password
+        if (isRequired(userToInsert.email) || isRequired(userToInsert.password)) {
+            return sendResponse(req, res, "Provide your email address or password.");
+        }
+
+        // TODO Email address validation
+        // search for already registered users with this email address
+        db.find({ q: { email: userToInsert.email }, db: "users" }, function (err, data) {
+            // handle error
+            if (err) { return sendResponse(req, res, err); }
+            // found at least one user
+            if (data.length) { return sendResponse(req, res, "This email address is already registered."); }
+            // no users found, so add the new user
+            db.insert({ d: userToInsert, db: "users"}, function (err, data) {
+                // handle errors
+                if (err) { return sendResponse(req, res, err); }
+                if (!data) { return sendResponse(req, res, "Something went wrong. Try again."); }
+                // and send response
+                sendResponse(req, res, data);
+            });
+        });
+    });
+};
+
+objToExport[API_ROOT + "login/"] = function (req, res) {
+
+    /*
+     *  {
+     *      email:      "email",
+     *      password:   "..."
+     *  }
+     *
+     * */
+    getFormData(req, function (err, formData) {
+        // handle errors
+        if (err) { return sendResponse(req, res, err); }
+
+        // prepare the query
+        var query = {
+            email:      formData["email"],
+            password:   formData["password"]
+        };
+
+        // verify email and password
+        if (isRequired(query.email) || isRequired(query.password)) {
+            return sendResponse(req, res, "Provide your email address or password.");
+        }
+
+        // search for registered users with this email address and password
+        db.find({ q: query, db: "users" }, function (err, data) {
+            // handle error
+            if (err) { return sendResponse(req, res, err); }
+            // found at least one user
+            if (!data || !data.length) { return sendResponse(req, res, "Incorrect credentials"); }
+            sendResponse(req, res, data);
+        });
+    });
+};
+
+/*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ *@                     USER SITES                      @
+ *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+ */
+
 /*
  * Selects from database the site documents that match to the
  * query sent in req.body
@@ -165,6 +256,11 @@ function sendResponse (req, res, content) {
  *
  * */
 function getFormData(request, response, callback) {
+
+    if (typeof response === "function") {
+        callback = response;
+    }
+
     // the request method must be 'POST'
     if (request.method == 'POST') {
 
@@ -192,7 +288,7 @@ function getFormData(request, response, callback) {
     }
 
     // if not post, callback undefined
-    callback(undefined, undefined);
+    callback("Post something here.", undefined);
 }
 
 function isRequired (value) {
