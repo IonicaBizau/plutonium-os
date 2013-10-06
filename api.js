@@ -164,54 +164,13 @@ objToExport[API_ROOT + "logout/"] = function (req, res) {
  * */
 objToExport[API_ROOT + "getSites/"] = function (req, res) {
 
-    // TODO Auth
-    /*
-     * {
-     *    basic: {
-     *      label: "string",
-     *      description: "string"
-     *    },
-     *    emailSettings: {
-     *      to: [
-     *          {
-     *              name: "string",
-     *              email: "email"
-     *          }
-     *      ],
-     *      mandrill: {
-     *          apiKey: "...",
-     *          clientId: "..."
-     *      }
-     *    },
-     *    form: {
-     *      fields: [
-     *          {
-     *              label: "string",
-     *              type: "string",
-     *              required: boolean,
-     *              hash: timestamp
-     *          }
-     *      ],
-     *      css: "string"
-     *    },
-     *    "security": {
-     *      origins: [
-     *          "string" (link)
-     *      ]
-     *    },
-     *    ----------
-     *    "statistics": {
-     *      messages: {
-     *          sent: number
-     *      }
-     *    }
-     * }
-     *
-     * */
-
-    // TODO Hardoded query
-    db.find({ q: {}, db: "sites" }, function (err, data) {
-        sendResponse(req, res, err ? err : data);
+    Session.getSession(req, res, function (err, data) {
+        if (err) { return sendResponse(req, res, err); }
+        if (!data) { return sendResponse(req, res, "Please login."); }
+        // TODO Hardoded query
+        db.find({ q: {}, db: "sites" }, function (err, data) {
+            sendResponse(req, res, err ? err : data);
+        });
     });
 };
 
@@ -233,83 +192,89 @@ objToExport[API_ROOT + "getSites/"] = function (req, res) {
  * */
 objToExport[API_ROOT + "insertSite/"] = function (req, res) {
 
-    // TODO Auth
-    getFormData(req, res, function (err, body) {
-        // TODO Handle error
-        if (err || !body) { return; }
+    // auth
+    Session.getSession(req, res, function (err, data) {
 
-        var siteToInsert = {
-            // object
-            basic: {
-                // string
-                label:            body["basic.label"],
-                // string (optional)
-                description:      body["basic.description"]
-            },
-            // object
-            emailSettings: {
-                // array in the following format
-                // [ {name: "...", email: "email"} ]
-                to:               body["emailSettings.to"],
+        if (err) { return sendResponse(req, res, err); }
+        if (!data) { return sendResponse(req, res, "Please login."); }
+
+        getFormData(req, res, function (err, body) {
+            // TODO Handle error
+            if (err || !body) { return; }
+
+            var siteToInsert = {
                 // object
-                mandrill: {
+                basic: {
                     // string
-                    apiKey:       body["emailSettings.mandrill.apiKey"],
-                    // string
-                    clientId:     body["emailSettings.mandrill.clientId"]
+                    label:            body["basic.label"],
+                    // string (optional)
+                    description:      body["basic.description"]
+                },
+                // object
+                emailSettings: {
+                    // array in the following format
+                    // [ {name: "...", email: "email"} ]
+                    to:               body["emailSettings.to"],
+                    // object
+                    mandrill: {
+                        // string
+                        apiKey:       body["emailSettings.mandrill.apiKey"],
+                        // string
+                        clientId:     body["emailSettings.mandrill.clientId"]
+                    }
+                },
+                // object
+                form: {
+                    // array of objects
+                    // {
+                    //     label: "string",
+                    //     type: "string",
+                    //     required: boolean,
+                    //     hash: timestamp
+                    // }
+                    fields:           body["form.fields"]
+                },
+                // object
+                security: {
+                    // array of strings
+                    origins:          body["security.origins"]
                 }
-            },
-            // object
-            form: {
-                // array of objects
-                // {
-                //     label: "string",
-                //     type: "string",
-                //     required: boolean,
-                //     hash: timestamp
-                // }
-                fields:           body["form.fields"]
-            },
-            // object
-            security: {
-                // array of strings
-                origins:          body["security.origins"]
+            };
+
+            var required = [
+                "basic.label",
+                "emailSettings.to",
+                "emailSettings.mandrill.apiKey",
+                "emailSettings.mandrill.clientId",
+                "form.fields",
+                "security.origins"
+            ];
+
+            // verify the required fields
+            for (var i = 0; i < required.length; ++i) {
+                if (isRequired(findValue(siteToInsert, required[i]))) {
+                    return sendResponse(req, res, required[i] + " is required.");
+                }
             }
-        };
 
-        var required = [
-            "basic.label",
-            "emailSettings.to",
-            "emailSettings.mandrill.apiKey",
-            "emailSettings.mandrill.clientId",
-            "form.fields",
-            "security.origins"
-        ];
+            // parse JSON object/arrays
+            // emailSettings.to
+            try {
+                siteToInsert.emailSettings.to = JSON.parse(siteToInsert.emailSettings.to);
+            } catch (e) { return sendResponse(req, res, "Error parsing emailSettings.to: " + e.message); }
+            // form.fields
+            try {
+                siteToInsert.form.fields = JSON.parse(siteToInsert.form.fields);
+            } catch (e) { return sendResponse(req, res, "Error parsing form.fields: " + e.message); }
+            // security.origins
+            try {
+                siteToInsert.security.origins= JSON.parse(siteToInsert.security.origins);
+            } catch (e) { return sendResponse(req, res, "Error parsing security.origins: " + e.message); }
 
-        // verify the required fields
-        for (var i = 0; i < required.length; ++i) {
-            if (isRequired(findValue(siteToInsert, required[i]))) {
-                return sendResponse(req, res, required[i] + " is required.");
-            }
-        }
-
-        // parse JSON object/arrays
-        // emailSettings.to
-        try {
-            siteToInsert.emailSettings.to = JSON.parse(siteToInsert.emailSettings.to);
-        } catch (e) { return sendResponse(req, res, "Error parsing emailSettings.to: " + e.message); }
-        // form.fields
-        try {
-            siteToInsert.form.fields = JSON.parse(siteToInsert.form.fields);
-        } catch (e) { return sendResponse(req, res, "Error parsing form.fields: " + e.message); }
-        // security.origins
-        try {
-            siteToInsert.security.origins= JSON.parse(siteToInsert.security.origins);
-        } catch (e) { return sendResponse(req, res, "Error parsing security.origins: " + e.message); }
-
-        // and insert the new site
-        db.insert({ d: siteToInsert, db: "sites" }, function (err, data) {
-            sendResponse(req, res, err ? err : data);
+            // and insert the new site
+            db.insert({ d: siteToInsert, db: "sites" }, function (err, data) {
+                sendResponse(req, res, err ? err : data);
+            });
         });
     });
 };
