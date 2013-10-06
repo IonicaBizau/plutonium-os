@@ -1,5 +1,6 @@
 var db = require("./lib/db.js");
 var qs = require('querystring');
+var Session = require("./session");
 
 var API_ROOT = "/api/"
 var objToExport = {};
@@ -101,7 +102,7 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
             // found at least one user
             if (!data || !data.length) { return sendResponse(req, res, "Incorrect credentials"); }
             // and send success response
-            // TODO Session
+            Session.start(req, res);
             sendResponse(req, res, data);
         });
     });

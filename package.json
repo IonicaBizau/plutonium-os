@@ -8,6 +8,8 @@
     "start": "node app.js"
   },
   "dependencies": {
+    "cookies"               : "*",
+    "keygrip"               : "*",
     "mongodb"               : "*",
     "johnnys-node-static"   : "*",
     "request"               : "*"
