@@ -67,7 +67,7 @@ objToExport.getSession = function (req, res, callback) {
     // remove data from database
     db.find({q: {_sid: sid}, db: "sessions"}, function (err, data) {
         if (err) { return callback(err); }
-        callback(data[0]);
+        callback(null, data[0]);
     });
 }
 
