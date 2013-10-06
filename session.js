@@ -4,22 +4,41 @@ var Cookies = require ("cookies"),
 
 var objToExport = {};
 
+// start a new session
 objToExport.start = function (req, res, callback) {
-    var cookies = new Cookies(req, res, keys);
-    cookies
-      // set a regular cookie
-      .set( "unsigned", "foo", { signed:false, httpOnly: false } )
+    // force callback to be a function
+    callback = callback || function () {};
 
-      // set a signed cookie
-      .set( "signed", "bar", { signed: true } )
+    // and set sid cookie
+    cookies = new Cookies(req, res, keys);
 
-      // mimic a signed cookie, but with a bogus signature
-      .set( "tampered", "baz" )
-      .set( "tampered.sig", "bogus" )
-
-      // set a cookie that will be overwritten
-      .set( "overwrite", "old-value", { signed: true } )
-      .set( "overwrite", "new-value", { overwrite: true, signed: true } );
+    var sid = getHash();
+    cookies.set("sid", sid, { signed:false, httpOnly: false });
+    // TODO Mongo insert
 };
+
+objToExport.end = function (req, res, callback) {
+    // force callback to be a function
+    callback = callback || function () {};
+
+    // set undefined for sid
+    cookies = new Cookies(req, res, keys);
+    cookies.set("sid", undefined, { signed:false, httpOnly: false });
+
+    // TODO mongo remove
+    callback();
+};
+
+objToExport.getSession = function (req, res, callback) {
+    // TODO
+    callback = callback || function () {};
+    data = {};
+    callback(null, data);
+    // TODO Mongo find
+}
+
+function getHash () {
+    return Math.random().toString(36).substring(2).toUpperCase();
+}
 
 module.exports = objToExport;

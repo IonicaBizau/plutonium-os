@@ -66,7 +66,7 @@ objToExport[API_ROOT + "register/"] = function (req, res) {
 };
 
 /*
- *  Register a new user
+ *  Login the user
  *  An post request must be made to /api/login with the following form data:
  *   - email
  *   - password
@@ -105,6 +105,19 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
             Session.start(req, res);
             sendResponse(req, res, data);
         });
+    });
+};
+
+/*
+ *  Login the user
+ *  A get request must be made to /api/logout with the following form data
+ * */
+objToExport[API_ROOT + "logout/"] = function (req, res) {
+    Session.end(req, res, function (err, data) {
+        // handle error
+        if (err) { return sendResponse(req, res, err); }
+        // send response
+        sendResponse(req, res, data);
     });
 };
 
