@@ -47,7 +47,6 @@ http.createServer(function(req, res) {
 
     // maybe the route is an api url
     var api = apis[url];
-    console.log(apis, api, url);
     if (typeof api === "function") {
         api(req, res);
         return;
