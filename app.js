@@ -2,17 +2,17 @@
 CONFIG = require("./config");
 
 // require node-static
-var static = require('node-static'),
+var JohnnysStatic = require('johnnys-node-static'),
   http = require('http'),
   util = require('util');
 
 // set webroot
-var webroot = './public',
-  port = 8080;
+var port = 8080;
 
 // set file variable
-var file = new(static.Server)(webroot);
-var routes = require("./routes.json");
+JohnnysStatic.setStaticServer({root: "./public"});
+JohnnysStatic.setRoutes(require("./routes.json"))
+
 var apis = require("./api");
 
 // create server
@@ -26,22 +26,21 @@ http.createServer(function(req, res) {
         url += "/";
     }
 
-    // get the route object from routes
-    var route = routes[url];
-
     // if it exists
-    if (route && route.url) {
+    if (JohnnysStatic.exists(req, res)) {
 
         // serve the file
-        var promise = file.serveFile(route.url, "", {}, req, res);
+        JohnnysStatic.serve(req, res, function (err) {
 
-        // if an error appears
-        promise.on("error", function (err) {
             // not found error
             if (err.code === "ENOENT") {
                 res.end("404 - Not found.");
             }
+
+            // other error
+            res.end(err.toString());
         });
+
         return;
     }
 
@@ -53,23 +52,13 @@ http.createServer(function(req, res) {
     }
 
     // serve file
-    file.serve(req, res, function(err, result) {
+    JohnnysStatic.serveAll(req, res, function(err, result) {
         // check for error
         if (err) {
-            console.error('Error serving %s - %s', req.url, err.message);
-            // 404 or 500
-            if (err.status === 404 || err.status === 500) {
-                // 404.html or 500.html
-                var promise = file.serveFile(util.format('/%d.html', err.status), err.status, {}, req, res);
-                promise.on("error", function () {
-                    res.end("Error: " + err.status.toString());
-                });
-            } else {
-                res.writeHead(err.status, err.headers);
-                res.end();
-            }
+            res.writeHead(err.status, err.headers);
+            res.end();
         } else {
-            console.log('%s - %s', req.url, res.message);
+            console.log('%s - %s', req.url, result.message);
         }
     });
 }).listen(port);

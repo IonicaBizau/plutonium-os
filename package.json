@@ -8,9 +8,9 @@
     "start": "node app.js"
   },
   "dependencies": {
-    "mongodb"       : "*",
-    "node-static"   : "*",
-    "request"       : "*"
+    "mongodb"               : "*",
+    "johnnys-node-static"   : "*",
+    "request"               : "*"
   },
   "keywords": [
     "contact",
