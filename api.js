@@ -96,21 +96,50 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
         }
 
         // search for registered users with this email address and password
-        db.find({ q: query, db: "users" }, function (err, data) {
+        db.find({ q: query, db: "users" }, function (err, user) {
+
             // handle error
             if (err) { return sendResponse(req, res, err); }
+
             // found at least one user
-            if (!data || !data.length) { return sendResponse(req, res, "Incorrect credentials"); }
+            if (!user || !user.length) { return sendResponse(req, res, "Incorrect credentials"); }
+
+            // user will be first element from array
+            user = user[0];
+
+            // delete _id
+            delete user._id;
+
             // and send success response
-            Session.start(req, res);
-            sendResponse(req, res, data);
+            Session.start(req, res, user, function (err, sData) {
+
+                // handle error
+                if (err) { return sendResponse(req, res, err); }
+
+                // and send response
+                sendResponse(req, res, sData);
+            });
         });
     });
 };
 
 /*
- *  Login the user
+ *  Get the user info
  *  A get request must be made to /api/logout with the following form data
+ * */
+objToExport[API_ROOT + "userInfo/"] = function (req, res) {
+    Session.getSession(req, res, function (err, data) {
+        // handle error
+        if (err) { return sendResponse(req, res, err); }
+
+        // send response
+        sendResponse(req, res, data);
+    });
+};
+
+/*
+ *  Logout the user
+ *  A get request must be made to /api/logout
  * */
 objToExport[API_ROOT + "logout/"] = function (req, res) {
     Session.end(req, res, function (err, data) {

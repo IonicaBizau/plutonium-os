@@ -12,5 +12,12 @@
         "username": "admin",
         "password": "1234",
         "host": "localhost"
+    },
+    "sessions": {
+        "name": "contact-me",
+        "collection": "sessions",
+        "username": "admin",
+        "password": "1234",
+        "host": "localhost"
     }
 }
