@@ -1,3 +1,5 @@
+@import url("./home-fonts.css");
+
 html { height: 100%; }
 
 body {
@@ -10,6 +12,11 @@ body {
   height: 100%;
   -webkit-font-smoothing: antialiased;
 }
+
+.fw-100 { font-weight: 100 !important; }
+.fw-200 { font-weight: 200 !important; }
+.fw-300 { font-weight: 300 !important; }
+.fw-400 { font-weight: 400 !important; }
 
 .wrapper {
     height: 100% !important;
