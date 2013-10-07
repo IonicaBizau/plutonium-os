@@ -35,7 +35,7 @@ $(document).ready(function(){
             url: $(this).attr("action"),
             data: jsonData,
             success: function (data) {
-                showMessage("success", "Successfully registered.", "append", $form);
+                showMessage("success", data.output || data, "append", $form);
             },
             error: function (data) {
                 data = data.responseJSON;

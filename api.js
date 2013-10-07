@@ -30,9 +30,10 @@ objToExport[API_ROOT + "register/"] = function (req, res) {
     getFormData(req, function (err, formData) {
         // handle errors
         if (err) { return sendResponse(req, res, err, 400); }
+
         // password don't match
         if (formData.password !== formData.passwordRepeat) {
-            return sendResponse(req, res, "Passwords don't match.");
+            return sendResponse(req, res, "Passwords don't match.", 400);
         }
 
         // prepare the document to insert
@@ -64,7 +65,10 @@ objToExport[API_ROOT + "register/"] = function (req, res) {
                 if (!data) { return sendResponse(req, res, "Something went wrong. Try again.", 400); }
 
                 // and send response
-                sendResponse(req, res, data);
+                sendResponse(req, res, {
+                    "output": "Successfully registered.",
+                    "data": data
+                });
             });
         });
     });
@@ -311,7 +315,7 @@ function sendResponse (req, res, content, status) {
         content = content.message;
     }
 
-    var response = {};
+    var response = content.constructor === Object ? content : {};
     if (typeof content === "string") {
         response.output = content;
         if (status !== 200) {
