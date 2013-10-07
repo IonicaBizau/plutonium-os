@@ -126,7 +126,10 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
                 if (err) { return sendResponse(req, res, err, 400); }
 
                 // and send response
-                sendResponse(req, res, sData);
+                sendResponse(req, res, {
+                    output: "Sucessfully logged in.",
+                    data: sData
+                });
             });
         });
     });
@@ -324,7 +327,9 @@ function sendResponse (req, res, content, status) {
         }
     }
 
-    res.end(JSON.stringify(response, null, 4));
+    setTimeout(function () {
+        res.end(JSON.stringify(response, null, 4));
+    }, 1000);
 }
 
 /*
