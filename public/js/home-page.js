@@ -30,11 +30,19 @@ $(document).ready(function(){
         $(this).find(".alert").remove();
 
         var $form = $(this);
+        var formUrl = $(this).attr("action");
         $.ajax({
             type: "POST",
-            url: $(this).attr("action"),
+            url: formUrl,
             data: jsonData,
             success: function (data) {
+                if (formUrl === "/api/register") {
+                    $(".main").moveDown();
+                   //  $form.fadeOut(function () {
+                   //      $(this).remove();
+                   //  });
+                }
+
                 showMessage("success", data.output || data, "append", $form);
             },
             error: function (data) {
