@@ -29,7 +29,7 @@ objToExport[API_ROOT + "register/"] = function (req, res) {
      * */
     getFormData(req, function (err, formData) {
         // handle errors
-        if (err) { return sendResponse(req, res, err); }
+        if (err) { return sendResponse(req, res, err, 400); }
         // password don't match
         if (formData.password !== formData.passwordRepeat) {
             return sendResponse(req, res, "Passwords don't match.");
@@ -43,21 +43,26 @@ objToExport[API_ROOT + "register/"] = function (req, res) {
 
         // verify email and password
         if (isRequired(userToInsert.email) || isRequired(userToInsert.password)) {
-            return sendResponse(req, res, "Provide your email address or password.");
+            return sendResponse(req, res, "Provide your email address or password.", 400);
         }
 
         // TODO Email address validation
         // search for already registered users with this email address
         db.find({ q: { email: userToInsert.email }, db: "users" }, function (err, data) {
+
             // handle error
-            if (err) { return sendResponse(req, res, err); }
+            if (err) { return sendResponse(req, res, err, 400); }
+
             // found at least one user
-            if (data.length) { return sendResponse(req, res, "This email address is already registered."); }
+            if (data.length) { return sendResponse(req, res, "This email address is already registered.", 400); }
+
             // no users found, so add the new user
             db.insert({ d: userToInsert, db: "users"}, function (err, data) {
+
                 // handle errors
-                if (err) { return sendResponse(req, res, err); }
-                if (!data) { return sendResponse(req, res, "Something went wrong. Try again."); }
+                if (err) { return sendResponse(req, res, err, 400); }
+                if (!data) { return sendResponse(req, res, "Something went wrong. Try again.", 400); }
+
                 // and send response
                 sendResponse(req, res, data);
             });
@@ -82,7 +87,7 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
      * */
     getFormData(req, function (err, formData) {
         // handle errors
-        if (err) { return sendResponse(req, res, err); }
+        if (err) { return sendResponse(req, res, err, 400); }
 
         // prepare the query
         var query = {
@@ -92,17 +97,17 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
 
         // verify email and password
         if (isRequired(query.email) || isRequired(query.password)) {
-            return sendResponse(req, res, "Provide your email address or password.");
+            return sendResponse(req, res, "Provide your email address or password.", 400);
         }
 
         // search for registered users with this email address and password
         db.find({ q: query, db: "users" }, function (err, user) {
 
             // handle error
-            if (err) { return sendResponse(req, res, err); }
+            if (err) { return sendResponse(req, res, err, 400); }
 
             // found at least one user
-            if (!user || !user.length) { return sendResponse(req, res, "Incorrect credentials"); }
+            if (!user || !user.length) { return sendResponse(req, res, "Incorrect credentials", 400); }
 
             // user will be first element from array
             user = user[0];
@@ -114,7 +119,7 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
             Session.start(req, res, user, function (err, sData) {
 
                 // handle error
-                if (err) { return sendResponse(req, res, err); }
+                if (err) { return sendResponse(req, res, err, 400); }
 
                 // and send response
                 sendResponse(req, res, sData);
@@ -130,7 +135,7 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
 objToExport[API_ROOT + "userInfo/"] = function (req, res) {
     Session.getSession(req, res, function (err, data) {
         // handle error
-        if (err) { return sendResponse(req, res, err); }
+        if (err) { return sendResponse(req, res, err, 400); }
 
         // send response
         sendResponse(req, res, data);
@@ -144,7 +149,7 @@ objToExport[API_ROOT + "userInfo/"] = function (req, res) {
 objToExport[API_ROOT + "logout/"] = function (req, res) {
     Session.end(req, res, function (err, data) {
         // handle error
-        if (err) { return sendResponse(req, res, err); }
+        if (err) { return sendResponse(req, res, err, 400); }
         // send response
         sendResponse(req, res, data);
     });
@@ -165,8 +170,8 @@ objToExport[API_ROOT + "logout/"] = function (req, res) {
 objToExport[API_ROOT + "getSites/"] = function (req, res) {
 
     Session.getSession(req, res, function (err, data) {
-        if (err) { return sendResponse(req, res, err); }
-        if (!data) { return sendResponse(req, res, "Please login."); }
+        if (err) { return sendResponse(req, res, err, 400); }
+        if (!data) { return sendResponse(req, res, "Please login.", 400); }
 
         var query = {
             owner: data.email
@@ -199,8 +204,8 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
     // auth
     Session.getSession(req, res, function (err, data) {
 
-        if (err) { return sendResponse(req, res, err); }
-        if (!data) { return sendResponse(req, res, "Please login."); }
+        if (err) { return sendResponse(req, res, err, 400); }
+        if (!data) { return sendResponse(req, res, "Please login.", 400); }
 
         getFormData(req, res, function (err, body) {
             // TODO Handle error
@@ -262,7 +267,7 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
             // verify the required fields
             for (var i = 0; i < required.length; ++i) {
                 if (isRequired(findValue(siteToInsert, required[i]))) {
-                    return sendResponse(req, res, required[i] + " is required.");
+                    return sendResponse(req, res, required[i] + " is required.", 400);
                 }
             }
 
@@ -270,19 +275,19 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
             // emailSettings.to
             try {
                 siteToInsert.emailSettings.to = JSON.parse(siteToInsert.emailSettings.to);
-            } catch (e) { return sendResponse(req, res, "Error parsing emailSettings.to: " + e.message); }
+            } catch (e) { return sendResponse(req, res, "Error parsing emailSettings.to: " + e.message, 400); }
             // form.fields
             try {
                 siteToInsert.form.fields = JSON.parse(siteToInsert.form.fields);
-            } catch (e) { return sendResponse(req, res, "Error parsing form.fields: " + e.message); }
+            } catch (e) { return sendResponse(req, res, "Error parsing form.fields: " + e.message, 400); }
             // security.origins
             try {
                 siteToInsert.security.origins= JSON.parse(siteToInsert.security.origins);
-            } catch (e) { return sendResponse(req, res, "Error parsing security.origins: " + e.message); }
+            } catch (e) { return sendResponse(req, res, "Error parsing security.origins: " + e.message, 400); }
 
             // and insert the new site
             db.insert({ d: siteToInsert, db: "sites" }, function (err, data) {
-                sendResponse(req, res, err ? err : data);
+                sendResponse(req, res, err ? err : data, err ? 400 : 200);
             });
         });
     });
