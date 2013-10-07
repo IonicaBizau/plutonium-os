@@ -9,6 +9,8 @@
         <script src='/js/util.js'></script>
         <script src='/js/home-page.js'></script>
         <script type="text/javascript" src="/js/jquery.onepage-scroll.js"></script>
+        <link rel='stylesheet' href='../stylesheets/style.css'>
+        <script src='/bootstrap/js/bootstrap.min.js'></script>
         <link href='/stylesheets/onepage-scroll.css' rel='stylesheet' type='text/css'>
         <link href='/stylesheets/home.css' rel='stylesheet' type='text/css'>
     </head>
@@ -21,7 +23,7 @@
                         <h2 class="fw-300">A service that allows you to embed a contact form into your website using a simple embed code.</h2>
                         <p class="credit">Created by <a href="http://github.com/IonicaBizau">Ionică Bizău</a></p>
                         <div class="btns">
-                            <a class="reload btn" href="https://github.com/IonicaBizau/contact-me">Browse the code</a>
+                            <a class="btn btn-warning btn-lg" href="https://github.com/IonicaBizau/contact-me">Browse the code</a>
                         </div>
                     </div>
                     <!-- <img src="../images/phones.png" alt="phones"> -->
@@ -43,13 +45,61 @@
                 <section class="page4 dark" data-hash="#register">
                     <div class="page_container">
                         <h1 class="fw-100">Register</h1>
-                        <h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin tincidunt dui sit amet urna pellentesque, sit amet aliquet mi scelerisque. Etiam vel augue turpis. Sed sodales dolor ut est aliquet faucibus. Nullam semper ultricies elit, non bibendum lacus vehicula at. Praesent bibendum, erat quis auctor laoreet, nunc nulla condimentum mauris, venenatis porttitor neque turpis eget lorem.</h2>
+                        <h2>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+                        <form class="form-horizontal" action="/api/register" method="POST">
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">Email address</label>
+                                <div class="col-md-6">
+                                    <input name="email" type="text" class="form-control input-md">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">Password</label>
+                                <div class="col-md-6">
+                                    <input name="password" type="text" class="form-control input-md">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">Repeat password</label>
+                                <div class="col-md-6">
+                                    <input name="passwordRepeat" type="text" class="form-control input-md">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-4 control-label"></label>
+                                <div class="col-md-6">
+                                    <button type="submit" class="btn btn-block btn-lg btn-primary">Register</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </section>
                 <section class="page5 light" data-hash="#login">
                     <div class="page_container">
                         <h1 class="fw-200">Login</h1>
-                        <h2 class="fw-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin tincidunt dui sit amet urna pellentesque, sit amet aliquet mi scelerisque.</h2>
+                        <h2 class="fw-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h2>
+                        <form class="form-horizontal" action="/api/login" method="POST">
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">Email address</label>
+                                <div class="col-md-6">
+                                    <input name="email" type="text" class="form-control input-md">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">Password</label>
+                                <div class="col-md-6">
+                                    <input name="password" type="text" class="form-control input-md">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-4 control-label"></label>
+                                <div class="col-md-6">
+                                    <button type="submit" class="btn btn-block btn-lg btn-primary">Login</button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
                 </section>
             </div>
