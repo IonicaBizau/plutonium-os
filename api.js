@@ -167,8 +167,12 @@ objToExport[API_ROOT + "getSites/"] = function (req, res) {
     Session.getSession(req, res, function (err, data) {
         if (err) { return sendResponse(req, res, err); }
         if (!data) { return sendResponse(req, res, "Please login."); }
-        // TODO Hardoded query
-        db.find({ q: {}, db: "sites" }, function (err, data) {
+
+        var query = {
+            owner: data.email
+        };
+
+        db.find({ q: query, db: "sites" }, function (err, data) {
             sendResponse(req, res, err ? err : data);
         });
     });
@@ -200,7 +204,7 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
 
         getFormData(req, res, function (err, body) {
             // TODO Handle error
-            if (err || !body) { return; }
+            if (err || !body) { return sendResponse(req, res, err || body); }
 
             var siteToInsert = {
                 // object
@@ -238,7 +242,12 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
                 security: {
                     // array of strings
                     origins:          body["security.origins"]
-                }
+                },
+                // --------- GENERATED DATA ---------
+                // owner
+                owner: data.email,
+                // created
+                created: new Date().toString()
             };
 
             var required = [
