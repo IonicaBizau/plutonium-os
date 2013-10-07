@@ -17,4 +17,40 @@ $(document).ready(function(){
 
     // set lettering
     lettering($("h6.lettering").get(0));
+
+    // form submit
+    $("form").on("submit", function () {
+
+        var data = $(this).serializeArray();
+        var jsonData = {};
+        for (var i = 0; i < data.length; ++i) {
+            jsonData[data[i].name] = data[i].value;
+        }
+
+        $(this).find(".alert").remove();
+
+        var $form = $(this);
+        $.ajax({
+            type: "POST",
+            url: $(this).attr("action"),
+            data: jsonData,
+            success: function (data) {
+                showMessage("success", "Successfully registered.", "append", $form);
+            },
+            error: function (data) {
+                showMessage("danger", data.responseText, "append", $form);
+            },
+            dataType: "json"
+        });
+        return false;
+    });
+
+    function showMessage (type, message, how, where) {
+        var tmplClass = "alert-" + type + "-template";
+        var $alertClone = $("." + tmplClass).clone().removeClass(tmplClass + " hide");
+        $alertClone.find(".message").text(message);
+        where[how]($alertClone);
+        $alertClone.hide().fadeIn();
+        return $alertClone;
+    }
 });
