@@ -293,8 +293,9 @@ module.exports = objToExport;
 /*
  *  Send response to the client
  * */
-function sendResponse (req, res, content) {
-    // TODO JSON headers
+function sendResponse (req, res, content, status) {
+    // set headers and status code
+    res.writeHead(status || 200, {"Content-Type": "application/json"});
 
     // handle mongo errors
     if (content instanceof Error) {
