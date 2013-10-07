@@ -299,15 +299,28 @@ module.exports = objToExport;
  *  Send response to the client
  * */
 function sendResponse (req, res, content, status) {
+
+    // if not provided, status is 200
+    status = status || 200;
+
     // set headers and status code
-    res.writeHead(status || 200, {"Content-Type": "application/json"});
+    res.writeHead(status, {"Content-Type": "application/json"});
 
     // handle mongo errors
     if (content instanceof Error) {
         content = content.message;
     }
 
-    res.end(JSON.stringify(content, null, 4));
+    var response = {};
+    if (typeof content === "string") {
+        response.output = content;
+        if (status !== 200) {
+            response.error = content;
+            delete response.output;
+        }
+    }
+
+    res.end(JSON.stringify(response, null, 4));
 }
 
 /*
