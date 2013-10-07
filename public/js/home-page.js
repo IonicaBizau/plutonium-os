@@ -38,7 +38,8 @@ $(document).ready(function(){
                 showMessage("success", "Successfully registered.", "append", $form);
             },
             error: function (data) {
-                showMessage("danger", data.responseText, "append", $form);
+                data = data.responseJSON;
+                showMessage("danger", data.error || data, "append", $form);
             },
             dataType: "json"
         });
