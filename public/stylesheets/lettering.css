@@ -1,5 +1,15 @@
 /* shamelessly borrowed from lettering.js */
-h6.lettering {font-weight: normal;text-transform:uppercase;font-family:'HelveticaNeue-Bold','League Gothic','Impact',sans-serif;font-size:160px;margin-bottom:-32px;margin-left:10px;color:#c44032;text-shadow:#863027 -4px 4px 0;margin-top:30px;}
+h6.lettering {
+    font-weight: normal;
+    text-transform:uppercase;
+    font-family:'HelveticaNeue-Bold','League Gothic','Impact',sans-serif;
+    font-size:160px;
+    margin-bottom:40px;
+    margin-left:10px;
+    color:#c44032;
+    text-shadow:#863027 -4px 4px 0;
+    margin-top:30px;
+}
 h6.lettering span{display:inline-block;position:relative;letter-spacing:-1px;-webkit-transition:all 0.2s ease-out;}
 h6.lettering span:hover{top:3px}
 h6.lettering .char2, h6 .char11{color:#e36b23;text-shadow:#9b4d1f -4px 4px 0}
