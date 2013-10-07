@@ -13,3 +13,24 @@ function findValue (parent, dotNot) {
 
     return value;
 }
+
+// https://gist.github.com/1119059
+var lettering = function(
+    a,                           // a DOM element
+    b,                           // optional regexp (use /\S+/g for whole words)
+    c,                           // placeholder
+    d                            // placeholder
+) {
+  c=0,                           // init counter to 0
+  a.innerHTML =                  // replace the html contents
+    a.textContent.replace(       // with the text contents
+      b || /\S/g,                // default regexp: single characters
+      function(d){                // wrapped in
+        return '<span class=char' + // spans with classnames (note: no need for attribute quoting)
+          (++c) +                // char1 .. charN
+          '>' +
+          d +                    // char or word
+          '</span>'
+      }
+    )
+}

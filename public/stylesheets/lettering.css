@@ -1,0 +1,20 @@
+/* shamelessly borrowed from lettering.js */
+h6.lettering {font-weight: normal;text-transform:uppercase;font-family:'HelveticaNeue-Bold','League Gothic','Impact',sans-serif;font-size:160px;margin-bottom:-32px;margin-left:10px;color:#c44032;text-shadow:#863027 -4px 4px 0;margin-top:30px;}
+h6.lettering span{display:inline-block;position:relative;letter-spacing:-1px;-webkit-transition:all 0.2s ease-out;}
+h6.lettering span:hover{top:3px}
+h6.lettering .char2, h6 .char11{color:#e36b23;text-shadow:#9b4d1f -4px 4px 0}
+h6.lettering .char3, h6 .char10{z-index:10;color:#e6c92e;text-shadow:#9c8b26 -4px 4px 0}
+h6.lettering .char4, h6 .char9{color:#5da028;text-shadow:#427021 -4px 4px 0}
+h6.lettering .char5, h6 .char8{color:#4584be;text-shadow:#2f597f -4px 4px 0}
+h6.lettering .char6, h6 .char7{color:#7073cf;text-shadow:#4a4d88 -4px 4px 0}
+h6.lettering .char1{-webkit-transform:rotate(-3deg)}
+h6.lettering .char3{top:-1px;-webkit-transform:rotate(2deg)}
+h6.lettering .char4{top:-7px}
+h6.lettering .char6{top:-7px;-webkit-transform:rotate(2deg)}
+h6.lettering .char7{}
+h6.lettering .char8{top:1px;-webkit-transform:rotate(-2deg)}
+h6.lettering .char9{-webkit-transform:rotate(2deg)}
+h6.lettering .char10{top:-65px;width:36px;}
+h6.lettering .char10:hover{-webkit-transition-duration:0.4s;}
+h6.lettering .char11{top:2px;left:-30px;width:50px;-webkit-transform:rotate(-3deg)}
+h6.lettering .char12{left:-24px}

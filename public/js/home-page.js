@@ -7,4 +7,6 @@ $(document).ready(function(){
         $(".onepage-pagination > li > a").first().click();
         return false;
     });
+
+    lettering($("h6.lettering").get(0));
 });
