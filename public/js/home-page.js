@@ -6,8 +6,7 @@ $(document).ready(function(){
         return false;
     });
 
-    // TODO Menu instead
-    $(".back a").on("click", function () {
+    $(".menu a").on("click", function () {
         var index = $("section[data-hash='" + $(this).attr("href") + "']").index();
         $(".onepage-pagination > li:eq(" + index + ") > a").click();
         return false;
