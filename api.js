@@ -186,8 +186,8 @@ objToExport[API_ROOT + "embed/"] = function (req, res) {
             var site = data[0];
 
             // TODO How can we really check if the user is hacking us?
-            if (site.origins.indexOf(req.headers.referer) === -1 && CONFIG.acceptAllOrigins === false) {
-                return sendResponse(req, res, "Origin not specified in the list of origins.", 400); }
+            if (site.security.origins.indexOf(req.headers.referer) === -1 && CONFIG.acceptAllOrigins === false) {
+                return sendResponse(req, res, "Origin not specified in the list of origins.", 400);
             }
 
             // generate the html
