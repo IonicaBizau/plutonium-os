@@ -19,5 +19,6 @@
         "username": "admin",
         "password": "1234",
         "host": "localhost"
-    }
+    },
+    "acceptAllOrigins": true
 }

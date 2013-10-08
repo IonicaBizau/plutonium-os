@@ -183,9 +183,14 @@ objToExport[API_ROOT + "embed/"] = function (req, res) {
             // handle error
             if (err) { return sendResponse(req, res, err, 400); }
 
-            // TODO Headers check
             var site = data[0];
 
+            // TODO How can we really check if the user is hacking us?
+            if (site.origins.indexOf(req.headers.referer) === -1 && CONFIG.acceptAllOrigins === false) {
+                return sendResponse(req, res, "Origin not specified in the list of origins.", 400); }
+            }
+
+            // generate the html
             var html = site.form.html  + "<style>" + site.form.css + "</style>";
 
             // and send response
