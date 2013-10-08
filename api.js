@@ -186,7 +186,7 @@ objToExport[API_ROOT + "getSites/"] = function (req, res) {
         };
 
         db.find({ q: query, db: "sites" }, function (err, data) {
-            sendResponse(req, res, err ? err : data);
+            sendResponse(req, res, err ? err : {output: "Your sites", data: data});
         });
     });
 };
@@ -295,7 +295,7 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
 
             // and insert the new site
             db.insert({ d: siteToInsert, db: "sites" }, function (err, data) {
-                sendResponse(req, res, err ? err : data, err ? 400 : 200);
+                sendResponse(req, res, err ? err : {output: "Successfully inserted a new site.", data: data}, err ? 400 : 200);
             });
         });
     });
