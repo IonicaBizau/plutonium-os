@@ -2,6 +2,7 @@ var db = require("./lib/db.js");
 var qs = require('querystring');
 var Session = require("./session");
 var Url = require('url');
+var Mongo = require("mongodb");
 
 var API_ROOT = "/api/"
 var objToExport = {};
@@ -144,9 +145,52 @@ objToExport[API_ROOT + "userInfo/"] = function (req, res) {
     Session.getSession(req, res, function (err, data) {
         // handle error
         if (err) { return sendResponse(req, res, err, 400); }
+        if (!data) { return sendResponse(req, res, "No logged user was found.", 400); }
 
         // send response
         sendResponse(req, res, data);
+    });
+};
+
+/*
+ *  Get the user info
+ *  A get request must be made to /api/logout with the following form data
+ * */
+objToExport[API_ROOT + "embed/"] = function (req, res) {
+    /*
+     *  {
+     *      ...
+     *  }
+     *
+     * */
+    getFormData(req, function (err, formData) {
+
+        // handle error
+        if (err) { return sendResponse(req, res, err, 400); }
+        if (!formData.id) { return sendResponse(req, res, "Please provide a form id.", 400); }
+
+        try {
+            formData.id = Mongo.ObjectID(formData.id);
+        } catch (e) {
+            return sendResponse(req, res, e.message, 400);
+        }
+
+        var query = {
+            _id: formData.id
+        };
+
+        db.find({ q: query, db: "sites" }, function (err, data) {
+            // handle error
+            if (err) { return sendResponse(req, res, err, 400); }
+
+            // TODO Headers check
+            var site = data[0];
+
+            var html = site.form.html  + "<style>" + site.form.css + "</style>";
+
+            // and send response
+            sendResponse(req, res, html, 200, "text/html", true);
+        });
     });
 };
 
@@ -242,14 +286,10 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
                 },
                 // object
                 form: {
-                    // array of objects
-                    // {
-                    //     label: "string",
-                    //     type: "string",
-                    //     required: boolean,
-                    //     hash: timestamp
-                    // }
-                    fields:           body["form.fields"]
+                    // string
+                    html:               body["form.html"],
+                    // string
+                    css:                body["form.css"]
                 },
                 // object
                 security: {
@@ -268,7 +308,8 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
                 "emailSettings.to",
                 "emailSettings.mandrill.apiKey",
                 "emailSettings.mandrill.clientId",
-                "form.fields",
+                "form.html",
+                "form.css",
                 "security.origins"
             ];
 
@@ -284,10 +325,6 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
             try {
                 siteToInsert.emailSettings.to = JSON.parse(siteToInsert.emailSettings.to);
             } catch (e) { return sendResponse(req, res, "Error parsing emailSettings.to: " + e.message, 400); }
-            // form.fields
-            try {
-                siteToInsert.form.fields = JSON.parse(siteToInsert.form.fields);
-            } catch (e) { return sendResponse(req, res, "Error parsing form.fields: " + e.message, 400); }
             // security.origins
             try {
                 siteToInsert.security.origins= JSON.parse(siteToInsert.security.origins);
@@ -306,26 +343,33 @@ module.exports = objToExport;
 /*
  *  Send response to the client
  * */
-function sendResponse (req, res, content, status) {
+function sendResponse (req, res, content, status, contentType, force) {
 
     // if not provided, status is 200
     status = status || 200;
 
+    contentType = contentType || "application/json";
+
     // set headers and status code
-    res.writeHead(status, {"Content-Type": "application/json"});
+    res.writeHead(status, {"Content-Type": contentType});
 
     // handle mongo errors
     if (content instanceof Error) {
         content = content.message;
     }
 
-    var response = content.constructor === Object ? content : {};
+    var response = (content || {}).constructor === Object ? content : {};
     if (typeof content === "string") {
         response.output = content;
         if (status !== 200) {
             response.error = content;
             delete response.output;
         }
+    }
+
+    if (force) {
+        res.end(content);
+        return;
     }
 
     setTimeout(function () {
