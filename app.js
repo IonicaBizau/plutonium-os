@@ -1,5 +1,6 @@
 // require config, and set its value into a magic global variable
 CONFIG = require("./config");
+var Url = require('url');
 
 // require node-static
 var JohnnysStatic = require('johnnys-node-static'),
@@ -19,11 +20,11 @@ var apis = require("./api");
 http.createServer(function(req, res) {
 
     // get the url
-    var url = req.url;
+    var pathName = Url.parse(req.url, true).pathname;
     // verify if it doesn't end with '/'
-    if (url.slice(-1) !== "/") {
+    if (pathName.slice(-1) !== "/") {
         // if yes, add '/'
-        url += "/";
+        pathName += "/";
     }
 
     // if it exists
@@ -45,7 +46,7 @@ http.createServer(function(req, res) {
     }
 
     // maybe the route is an api url
-    var api = apis[url];
+    var api = apis[pathName];
     if (typeof api === "function") {
         api(req, res);
         return;

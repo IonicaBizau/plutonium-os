@@ -1,6 +1,7 @@
 var db = require("./lib/db.js");
 var qs = require('querystring');
 var Session = require("./session");
+var Url = require('url');
 
 var API_ROOT = "/api/"
 var objToExport = {};
@@ -368,8 +369,11 @@ function getFormData(request, response, callback) {
         return;
     }
 
+    // if it's  a get request, maybe we have some query data
+    var queryData = Url.parse(request.url, true).query;
+
     // if not post, callback undefined
-    callback("Post something here.", undefined);
+    callback(null, queryData);
 }
 
 /*
