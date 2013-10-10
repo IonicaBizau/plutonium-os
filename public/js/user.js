@@ -4,11 +4,11 @@ $(document).ready(function () {
     $.ajax({
         type: "POST",
         url: "/api/getSites",
-        data: {
-            // TODO Logged user object id to string
-            user: "..."
-        },
         success: function (data) {
+
+            // get data from data
+            data = data.data;
+
             // set container
             var $container   = $(".user-sites"),
             // template
@@ -38,6 +38,9 @@ $(document).ready(function () {
             // and finally update the ui
             $container.find("li:not('.template')").remove();
             $container.append($divToAppend.children());
+        },
+        error: function (data) {
+            alert("Something went wrong:\n\n" + JSON.stringify(data, null, 4));
         },
         dataType: "json"
     });
