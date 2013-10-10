@@ -34,3 +34,10 @@ var lettering = function(
       }
     )
 }
+
+// show page from hash
+function showHashPage () {
+    // get hash and show the correct page
+    $("[data-page]").hide();
+    $("[data-page='" + location.hash + "']").show();
+};

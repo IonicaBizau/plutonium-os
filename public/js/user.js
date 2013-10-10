@@ -1,5 +1,17 @@
 // on ready
 $(document).ready(function () {
+
+    // if no hash, redirect to dashboard
+    if (!location.hash) {
+        location.hash = "#dashboard";
+    }
+
+    // show the correct page
+    showHashPage();
+
+    // detect hashchange and show page
+    $(window).on("hashchange", showHashPage);
+
     // get all sites
     $.ajax({
         type: "POST",
