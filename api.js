@@ -7,6 +7,30 @@ var Mongo = require("mongodb");
 var API_ROOT = "/api/"
 var objToExport = {};
 
+function flattenObject (obj) {
+    var toReturn = {};
+
+    for (var key in obj) {
+        if (!obj.hasOwnProperty(key)) {
+             continue;
+        }
+
+        if (typeof obj[key] === 'object' && !(obj[key] instanceof Array)) {
+            var flatObject = flattenObject(obj[key]);
+            for (var x in flatObject) {
+                if (!flatObject.hasOwnProperty(x)) {
+                     continue;
+                }
+
+                toReturn[key + '.' + x] = flatObject[x];
+            }
+        } else {
+            toReturn[key] = obj[key];
+        }
+    }
+    return toReturn;
+};
+
 /*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
  *@                    USER ACCOUTNS                    @
  *@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -222,20 +246,39 @@ objToExport[API_ROOT + "logout/"] = function (req, res) {
  * query sent in req.body
  *
  * Authored post request to /api/getSites with the following form data:
- *  TODO
+ *  - flat: true/false
  * */
 objToExport[API_ROOT + "getSites/"] = function (req, res) {
 
-    Session.getSession(req, res, function (err, data) {
-        if (err) { return sendResponse(req, res, err, 400); }
-        if (!data) { return sendResponse(req, res, "Please login.", 400); }
+    // get form data
+    getFormData(req, res, function (err, formBody) {
 
-        var query = {
-            owner: data.email
-        };
+        // get session
+        Session.getSession(req, res, function (err, data) {
 
-        db.find({ q: query, db: "sites" }, function (err, data) {
-            sendResponse(req, res, err ? err : {output: "Your sites", data: data});
+            // handle errors
+            if (err) { return sendResponse(req, res, err, 400); }
+            if (!data) { return sendResponse(req, res, "Please login.", 400); }
+
+            // build the query
+            var query = {
+                owner: data.email
+            };
+
+            // and make the database request
+            db.find({ q: query, db: "sites" }, function (err, data) {
+
+                // flat obj if flat is true
+                if (formBody.flat) {
+                    for (var i = 0; i < data.length; ++i) {
+                        data[i]._id = data[i]._id.toString();
+                        data[i] = flattenObject(data[i]);
+                    }
+                }
+
+                // and send response
+                sendResponse(req, res, err ? err : {output: "Your sites", data: data});
+            });
         });
     });
 };
