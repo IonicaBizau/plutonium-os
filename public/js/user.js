@@ -3,10 +3,21 @@ $(document).ready(function () {
 
     // show site details
     $(".user-sites").on("click", "li", function () {
-        // get site information
-        var cSite = $(this).data("info");
 
-        debugger;
+        var $li = $(this);
+
+        // get site information
+        var cSite = $li.data("info");
+
+        $(".site-details").find("[data-field]").each(function () {
+            var func = (["INPUT", "TEXTAREA"].indexOf($(this).prop("tagName")) !== -1) ? "val" : "text";
+            var value = cSite[$(this).attr("data-field")];
+            if (typeof value === "object") {
+                value = JSON.stringify(value);
+            }
+
+            $(this)[func](value);
+        });
 
         // prevent default behaviour
         return false;
