@@ -1,6 +1,17 @@
 // on ready
 $(document).ready(function () {
 
+    // show site details
+    $(".user-sites").on("click", "li", function () {
+        // get site information
+        var cSite = $(this).data("info");
+
+        debugger;
+
+        // prevent default behaviour
+        return false;
+    });
+
     // if no hash, redirect to dashboard
     if (!location.hash) {
         location.hash = "#dashboard";
@@ -42,6 +53,9 @@ $(document).ready(function () {
                     // set text with the value from site object
                     $(this).text(findValue(cSite, $(this).attr("data-field")));
                 });
+
+                // set data info to the jQuery element
+                $newSite.data("info", cSite);
 
                 // append the newSite in the temp div
                 $divToAppend.append($newSite);
