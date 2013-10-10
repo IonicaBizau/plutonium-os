@@ -27,6 +27,9 @@ $(document).ready(function () {
     $.ajax({
         type: "POST",
         url: "/api/getSites",
+        data: {
+            flat: true
+        },
         success: function (data) {
 
             // get data from data
@@ -51,7 +54,7 @@ $(document).ready(function () {
                 // each data-field
                 $newSite.find("[data-field]").each(function () {
                     // set text with the value from site object
-                    $(this).text(findValue(cSite, $(this).attr("data-field")));
+                    $(this).text(cSite[$(this).attr("data-field")]);
                 });
 
                 // set data info to the jQuery element
