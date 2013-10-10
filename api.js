@@ -420,6 +420,7 @@ function sendResponse (req, res, content, status, contentType, force) {
         return;
     }
 
+    // TODO Simulate a timeout
     setTimeout(function () {
         res.end(JSON.stringify(response, null, 4));
     }, 1000);
