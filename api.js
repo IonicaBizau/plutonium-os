@@ -71,7 +71,7 @@ objToExport[API_ROOT + "register/"] = function (req, res) {
         };
 
         // verify email and password
-        if (isRequired(userToInsert.email) || isRequired(userToInsert.password)) {
+        if (Util.isRequired(userToInsert.email) || Util.isRequired(userToInsert.password)) {
             return Util.sendResponse(req, res, "Provide your email address or password.", 400);
         }
 
@@ -128,7 +128,7 @@ objToExport[API_ROOT + "login/"] = function (req, res) {
         };
 
         // verify email and password
-        if (isRequired(query.email) || isRequired(query.password)) {
+        if (Util.isRequired(query.email) || Util.isRequired(query.password)) {
             return Util.sendResponse(req, res, "Provide your email address or password.", 400);
         }
 
@@ -383,14 +383,4 @@ function getFormData(request, response, callback) {
     callback(null, queryData);
 }
 
-/*
- *  Returns true if the validation is NOT passed
- *  and false if the validation IS passed
- * */
-function isRequired (value) {
-    if (["", undefined].indexOf(value) > -1) {
-        return true;
-    }
-    return false;
-}
 
