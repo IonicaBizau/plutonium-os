@@ -2,6 +2,7 @@
 <html>
     <head>
         <title>User dashboard</title>
+        <meta charset="utf-8">
         <link rel='stylesheet' href='../stylesheets/style.css'>
         <script src='/js/jquery.min.js'></script>
         <script src='/bootstrap/js/bootstrap.min.js'></script>
@@ -10,6 +11,14 @@
         <script src='/js/user.js'></script>
     </head>
     <body>
+        <div class="alert alert-danger fade in hide alert-danger-template">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <strong>Error! </strong><span class="message"></span>
+        </div>
+        <div class="alert alert-success fade in hide alert-success-template">
+            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+            <strong>Success! </strong><span class="message"></span>
+        </div>
         <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
             <div class="navbar-header">
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex8-collapse">

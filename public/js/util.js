@@ -41,3 +41,25 @@ function showHashPage () {
     $("[data-page]").hide();
     $("[data-page='" + location.hash + "']").show();
 };
+
+// show message function
+function showMessage (type, message, how, where) {
+
+    // template class
+    var tmplClass = "alert-" + type + "-template";
+
+    // clone the template
+    var $alertClone = $("." + tmplClass).clone().removeClass(tmplClass + " hide");
+
+    // set the text
+    $alertClone.find(".message").text(message);
+
+    // do something with alert clone
+    where[how]($alertClone);
+
+    // and fade in it
+    $alertClone.hide().fadeIn();
+
+    // return the cloned jQuery object
+    return $alertClone;
+}
