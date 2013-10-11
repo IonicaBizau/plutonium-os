@@ -318,7 +318,7 @@ objToExport[API_ROOT + "insertSite/"] = function (req, res) {
             if (err || !body) { return Util.sendResponse(req, res, err || body); }
 
             // validate data
-            Validators.validateSite(body, function (err, siteToInsert) {
+            Validators.validateSite(data, body, function (err, siteToInsert) {
 
                 // handle error
                 if (err) { return Util.sendResponse(req, res, err, 400); }
