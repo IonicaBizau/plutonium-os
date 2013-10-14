@@ -141,8 +141,8 @@ $(document).ready(function () {
             }
 
             // and finally update the ui
-            $container.find("li:not('.template')").remove();
-            $container.append($divToAppend.children());
+            $container.find("li:not('.remove-ignore')").remove();
+            $container.prepend($divToAppend.children());
         },
         error: function (data) {
             // hide spinner
