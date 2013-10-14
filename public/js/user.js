@@ -1,6 +1,11 @@
 // on ready
 $(document).ready(function () {
 
+    // constants
+    var INSERT_SITE_URL = "/api/insertSite";
+    var UPDATE_SITE_URL = "/api/updateSite";
+    var $INSERT_UPDATE_SITE_FORM = $("form.insert-update-site");
+
     // stop details loading
     Loading.stop({which: ".overlays > .details-loading"});
 
@@ -68,6 +73,13 @@ $(document).ready(function () {
         // get site information
         var cSite = $li.data("info") || {};
 
+        // show only the correct divs
+        $(".insert-site").hide();
+        $(".update-site").show();
+
+        // and update the action url
+        $INSERT_UPDATE_SITE_FORM.attr("action", UPDATE_SITE_URL);
+
         $(".site-details").find("[data-field]").each(function () {
             var func = (["INPUT", "TEXTAREA"].indexOf($(this).prop("tagName")) !== -1) ? "val" : "text";
             var value = cSite[$(this).attr("data-field")] || "";
@@ -77,6 +89,26 @@ $(document).ready(function () {
 
             $(this)[func](value);
         });
+
+        // prevent default behaviour
+        return false;
+    });
+
+    // show site details
+    $(".user-sites").on("click", "li.add-site", function () {
+
+        // empty the values of the data-field inputs
+        $(".site-details").find("[data-field]").val("");;
+
+        // set the title
+        $("[data-field='basic.label']").text("Add a new site");
+
+        // show only the correct divs
+        $(".update-site").hide();
+        $(".insert-site").show();
+
+        // and update the action url
+        $INSERT_UPDATE_SITE_FORM.attr("action", INSERT_SITE_URL);
 
         // prevent default behaviour
         return false;
