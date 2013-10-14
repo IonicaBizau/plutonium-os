@@ -1,9 +1,9 @@
 /* shamelessly borrowed from lettering.js */
 h6.lettering {
-    font-weight: normal;
+    font-weight: bold !important;
     text-transform:uppercase;
     font-family:'HelveticaNeue-Bold','League Gothic','Impact',sans-serif;
-    font-size:160px;
+    font-size: 120px;
     margin-bottom:40px;
     margin-left:10px;
     color:#c44032;
