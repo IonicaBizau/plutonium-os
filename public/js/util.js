@@ -64,11 +64,16 @@ function showMessage (type, message, how, where) {
     return $alertClone;
 }
 
+// loading object
 var Loading = {
+    // start
     start: function (options) {
+        // fade in the jQuery object
         $(options.which).fadeIn();
     },
+    // stop
     stop: function (options) {
+        // fade out the jQuery object
         $(options.which).fadeOut();
     }
 };
