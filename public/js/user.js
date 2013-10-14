@@ -21,6 +21,9 @@ $(document).ready(function () {
         // get action url
         var formUrl = $(this).attr("action");
 
+        // start loading
+        // TODO
+
         // and make the ajax call
         $.ajax({
             // type post
@@ -82,6 +85,9 @@ $(document).ready(function () {
     // detect hashchange and show page
     $(window).on("hashchange", showHashPage);
 
+    // show spinner
+    Loading.start({which: ".overlays > .sidebar-loading"});
+
     // get all sites
     $.ajax({
         type: "POST",
@@ -90,6 +96,9 @@ $(document).ready(function () {
             flat: true
         },
         success: function (data) {
+
+            // hide spinner
+            Loading.stop({which: ".overlays > .sidebar-loading"});
 
             // get data from data
             data = data.data;
@@ -128,6 +137,10 @@ $(document).ready(function () {
             $container.append($divToAppend.children());
         },
         error: function (data) {
+            // hide spinner
+            Loading.stop({which: ".overlays > .sidebar-loading"});
+
+            // show the error
             alert("Something went wrong:\n\n" + JSON.stringify(data, null, 4));
         },
         dataType: "json"

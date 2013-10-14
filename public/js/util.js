@@ -63,3 +63,12 @@ function showMessage (type, message, how, where) {
     // return the cloned jQuery object
     return $alertClone;
 }
+
+var Loading = {
+    start: function (options) {
+        $(options.which).fadeIn();
+    },
+    stop: function (options) {
+        $(options.which).fadeOut();
+    }
+};
