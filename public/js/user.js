@@ -97,11 +97,13 @@ $(document).ready(function () {
     // show site details
     $(".user-sites").on("click", "li.add-site", function () {
 
+        var $siteDetails = $(".site-details");
+
         // empty the values of the data-field inputs
-        $(".site-details").find("[data-field]").val("");;
+        $siteDetails.find("[data-field]").val("")
 
         // set the title
-        $("[data-field='basic.label']").text("Add a new site");
+        $("[data-field='basic.label']", $siteDetails).text("Add a new site");
 
         // show only the correct divs
         $(".update-site").hide();
