@@ -48,11 +48,20 @@ $(document).ready(function(){
             data: jsonData,
             // set the success handler
             success: function (data) {
+
+                // go to the login side
                 if (formUrl === "/api/register") {
                     $(".main").moveDown();
-                   //  $form.fadeOut(function () {
-                   //      $(this).remove();
-                   //  });
+                }
+
+                // after login redirect
+                if (formUrl === "/api/login") {
+                    location = "/user#dashboard";
+                }
+
+                // after logout redirect
+                if (formUrl === "/api/logout") {
+                    location = "/";
                 }
 
                 // show success message

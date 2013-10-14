@@ -2,6 +2,9 @@
     "/": {
         "url": "/html/index.html"
     },
+    "/home/": {
+        "url": "/html/user_index.html"
+    },
     "/user/": {
         "url": "/html/user.html"
     },
