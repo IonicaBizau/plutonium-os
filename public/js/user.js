@@ -154,7 +154,7 @@ $(document).ready(function () {
             for (var i = 0; i < data.length; ++i) {
 
                 // clone template
-                var $newSite = $template.clone().removeClass("template hide");
+                var $newSite = $template.clone().removeClass("template hide remove-ignore");
 
                 // set cSite
                 var cSite = data[i];
