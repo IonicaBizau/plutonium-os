@@ -66,11 +66,11 @@ $(document).ready(function () {
         var $li = $(this);
 
         // get site information
-        var cSite = $li.data("info");
+        var cSite = $li.data("info") || {};
 
         $(".site-details").find("[data-field]").each(function () {
             var func = (["INPUT", "TEXTAREA"].indexOf($(this).prop("tagName")) !== -1) ? "val" : "text";
-            var value = cSite[$(this).attr("data-field")];
+            var value = cSite[$(this).attr("data-field")] || "";
             if (typeof value === "object") {
                 value = JSON.stringify(value);
             }
