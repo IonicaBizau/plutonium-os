@@ -14,6 +14,7 @@ var port = 8080;
 JohnnysStatic.setStaticServer({root: "./public"});
 JohnnysStatic.setRoutes(require("./routes.json"))
 
+// require apis
 var apis = require("./lib/api");
 
 // create server
