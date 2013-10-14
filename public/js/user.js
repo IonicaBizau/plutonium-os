@@ -116,6 +116,52 @@ $(document).ready(function () {
         return false;
     });
 
+    // delete site
+    $(".site-details .btn-delete").on("click", function () {
+
+        // get the form
+        var $form = $(this).closest("form");
+
+        // update UI
+        Loading.start({which: ".overlays > .details-loading"});
+
+        // remove alerts
+        $form.find(".alert").remove();
+
+        // ajax call
+        $.ajax({
+            // type post
+            type: "POST",
+            // to url
+            url: "/api/deleteSite",
+            // with data
+            data: {
+                id: $("[data-field='_id']").val()
+            },
+            // set the success handler
+            success: function (data) {
+                // show success message
+                showMessage("success", data.output || data, "append", $form);
+
+                // stop details spinner
+                Loading.stop({which: ".overlays > .details-loading"});
+            },
+            // set the error handler
+            error: function (data) {
+                // get the json response
+                data = data.responseJSON;
+                // and show message
+                showMessage("danger", data.error || data, "append", $form);
+                // stop details spinner
+                Loading.stop({which: ".overlays > .details-loading"});
+            },
+            // with data type: json
+            dataType: "json"
+        });
+
+        return false;
+    });
+
     // if no hash, redirect to dashboard
     if (!location.hash) {
         location.hash = "#dashboard";
