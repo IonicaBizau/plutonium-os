@@ -80,15 +80,33 @@ $(document).ready(function () {
         // and update the action url
         $INSERT_UPDATE_SITE_FORM.attr("action", UPDATE_SITE_URL);
 
+        // fill the form
         $(".site-details").find("[data-field]").each(function () {
+            // set func value: "text" or "val"
             var func = (["INPUT", "TEXTAREA"].indexOf($(this).prop("tagName")) !== -1) ? "val" : "text";
+            // get the value
             var value = cSite[$(this).attr("data-field")] || "";
+            // if value is an object
             if (typeof value === "object") {
+                // stringify it
                 value = JSON.stringify(value);
             }
 
+            // and set the value in UI
             $(this)[func](value);
         });
+
+        // set the embed code
+        // create iframe
+        var $iframe = $("<iframe>");
+        // add class
+        $iframe.addClass("contact-me-iframe");
+        // set text
+        $iframe.text("This browser doesn't support iframe.");
+        // set src
+        $iframe.attr("src", location.origin + "/api/embed?id" + cSite._id);
+        // and get its html
+        $(".embed-code").val($iframe[0].outerHTML);
 
         // prevent default behaviour
         return false;
