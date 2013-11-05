@@ -1,0 +1,33 @@
+@import url("../font-awesome/css/font-awesome.min.css");
+
+html, body {
+    margin: 0;
+    overflow: hidden;
+}
+
+.desktop {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.wallpaper {
+    width: 100%;
+    height: 100%;
+}
+
+.wallpaper img {
+    width: 100%;
+    height: 100%;
+}
+
+.launcher {
+    background: rgba(0, 0, 0, 0.3);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: white;
+    font-size: 30px;
+    padding: 10px;
+}
