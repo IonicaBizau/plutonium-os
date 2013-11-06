@@ -10,6 +10,8 @@ $(document).ready(function () {
     var $appPopover     = $(".appPopover");
     var $wallpaper      = $(".wallpaper");
     var $launcher       = $(".launcher");
+    var $appContainer   = $(".apps", $appPopoverMenu);
+    var $appTemplate    = $(".template", $appContainer).hide().removeClass("template");
 
     // open app popover
     $appPopover.on("click", function () {
@@ -19,4 +21,13 @@ $(document).ready(function () {
     $wallpaper.on("click", function () {
         $appPopoverMenu.hide("fade");
     });
+
+    for (var i = 0; i < installedApps.length; ++i) {
+        var cApp = installedApps[i];
+        renderAppInUI({
+            appObj: cApp,
+            container: $appContainer,
+            template: $appTemplate
+        });
+    }
 });
