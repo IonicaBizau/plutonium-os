@@ -1,5 +1,11 @@
+// $API.setWindowState("FULLSCREEN");
+$API.setWindowState("MAXIMIZED");
+$API.setWindowFlags("UNDECORATED");
+
 $(document).ready(function () {
-    
+
+    $("html").hide().fadeIn(3000);
+
     var $appPopoverMenu = $(".appPopoverMenu");
     var $appPopover     = $(".appPopover");
     var $wallpaper      = $(".wallpaper");
@@ -7,7 +13,7 @@ $(document).ready(function () {
 
     // open app popover
     $appPopover.on("click", function () {
-        $appPopoverMenu.toggle("fade");
+        $appPopoverMenu.stop(true).slideToggle("fade");
     });
 
     $wallpaper.on("click", function () {
