@@ -4,6 +4,7 @@ $API.setWindowFlags("UNDECORATED");
 
 $(document).ready(function () {
 
+    $(document).on('dragstart', "img", function(event) { event.preventDefault(); });
     $("html").hide().fadeIn(3000);
 
     $appPopoverMenu      = $(".appPopoverMenu");
