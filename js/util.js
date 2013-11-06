@@ -53,7 +53,7 @@ function renderAppInUI (options) {
     var $container = $(options.container);
     var $app       = $(options.template).clone();
     var cApp = options.appObj;
-    
+
     $app.find("[data-field='name']").text(cApp.name);
     if (cApp.icon.type === "class") {
         $app
@@ -82,6 +82,5 @@ function renderAppInUI (options) {
  *  Johnnys webview
  * */
 function runCommand (options) {
-    console.log("> Running", options);
-    console.log("Warning: Run command is not implemented yet.");
+    $API.runBash(options.command);
 }
