@@ -1,3 +1,12 @@
+var $appPopoverMenu
+   , $appPopover
+   , $wallpaper
+   , $launcher
+   , $appContainer
+   , $favLauncher
+   , $appTemplate
+   , $favAppTemplate;
+
 var installedApps = [
     {
         name: "Files",
@@ -15,7 +24,7 @@ var installedApps = [
             value: "fa fa-github",
         },
         favorite: true,
-        run: "chormium-browser http://github.com"
+        run: "chromium-browser http://github.com"
     },
     {
         name: "Bitbucket",
@@ -24,7 +33,7 @@ var installedApps = [
             value: "fa fa-bitbucket",
         },
         favorite: true,
-        run: "chormium-browser http://bitbucket.com"
+        run: "chromium-browser http://bitbucket.com"
     },
     {
         name: "Facebook",
@@ -32,7 +41,7 @@ var installedApps = [
             type: "class",
             value: "fa fa-facebook",
         },
-        run: "chormium-browser http://facebook.com"
+        run: "chromium-browser http://facebook.com"
     },
     {
         name: "Facebook",
@@ -41,7 +50,7 @@ var installedApps = [
             value: "fa fa-facebook",
         },
         favorite: true,
-        run: "chormium-browser http://facebook.com"
+        run: "chromium-browser http://facebook.com"
     },
 ];
 
@@ -74,6 +83,7 @@ function renderAppInUI (options) {
           runCommand({
              command: appInfo.run
           });
+          $appPopoverMenu.hide("fade");
       });
 }
 
