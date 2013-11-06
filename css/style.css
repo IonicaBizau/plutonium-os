@@ -45,8 +45,8 @@ div { cursor: default; }
     left: 0;
     right: 0;
     color: white;
-    font-size: 30px;
-    padding: 10px;
+    font-size: 20px;
+    padding: 6px 6px 2px 6px;
 }
 
 .launcher .favoriteApps {
@@ -61,7 +61,7 @@ div { cursor: default; }
     position: fixed;
     width: 325px;
     height: 500px;
-    bottom: 55px;
+    bottom: 33px;
     font-size: 30px;
     left: 5px;
     padding: 4px;
