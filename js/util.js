@@ -49,6 +49,7 @@ var installedApps = [
  *  This renders an app in UI
  * */
 function renderAppInUI (options) {
+
     var $container = $(options.container);
     var $app       = $(options.template).clone();
     var cApp = options.appObj;
@@ -74,21 +75,6 @@ function renderAppInUI (options) {
              command: appInfo.run
           });
       });
-
-    if (cApp.favorite) {
-        var $favApp = $(options.favTemplate).clone();
-        // TODO Support img path
-        $favApp
-            .addClass(cApp.icon.value)
-            .appendTo($(options.favLauncher)).show()
-            .data("appInfo", cApp)
-            .on("click", function () {
-                var appInfo = $(this).data("appInfo");
-                runCommand({
-                   command: appInfo.run
-                });
-            });
-    }
 }
 
 /*

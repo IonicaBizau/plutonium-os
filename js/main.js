@@ -26,12 +26,19 @@ $(document).ready(function () {
 
     for (var i = 0; i < installedApps.length; ++i) {
         var cApp = installedApps[i];
+
         renderAppInUI({
             appObj: cApp,
             container: $appContainer,
-            template: $appTemplate,
-            favTemplate: $favAppTemplate,
-            favLauncher: $favLauncher
+            template: $appTemplate
         });
+        
+        if (cApp.favorite) {
+            renderAppInUI({
+                appObj: cApp,
+                container: $favLauncher,
+                template: $favAppTemplate
+            });
+        }
     }
 });
