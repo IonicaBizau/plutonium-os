@@ -5,6 +5,7 @@ var installedApps = [
             type: "class",
             value: "fa fa-github",
         },
+        favorite: true,
         run: "chormium-browser http://github.com"
     },
     {
@@ -13,6 +14,7 @@ var installedApps = [
             type: "class",
             value: "fa fa-bitbucket",
         },
+        favorite: true,
         run: "chormium-browser http://bitbucket.com"
     },
     {
@@ -29,6 +31,7 @@ var installedApps = [
             type: "class",
             value: "fa fa-facebook",
         },
+        favorite: true,
         run: "chormium-browser http://facebook.com"
     },
 ];
@@ -39,20 +42,29 @@ var installedApps = [
 function renderAppInUI (options) {
     var $container = $(options.container);
     var $app       = $(options.template).clone();
+    var cApp = options.appObj;
     
-    $app.find("[data-field='name']").text(options.appObj.name);
-    if (options.appObj.icon.type === "class") {
+    $app.find("[data-field='name']").text(cApp.name);
+    if (cApp.icon.type === "class") {
         $app
           .find("[data-field='icon']")
-          .addClass(options.appObj.icon.value);
+          .addClass(cApp.icon.value);
     } else {
         $app
           .find("[data-field='icon']")
-          .attr("src", options.appObj.icon.value);
+          .attr("src", cApp.icon.value);
     }
 
     $app
       .appendTo($container)
       .show()
-      .data("appInfo", options.appObj);
+      .data("appInfo", cApp);
+
+    if (cApp.favorite) {
+        var $favApp = $(options.favTemplate).clone();
+        // TODO Support img path
+        $favApp
+            .addClass(cApp.icon.value)
+            .appendTo($(options.favLauncher)).show();
+    }
 }

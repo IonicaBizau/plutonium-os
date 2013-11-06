@@ -49,6 +49,12 @@ div { cursor: default; }
     padding: 10px;
 }
 
+.launcher .favoriteApps {
+    border-left: 1px solid white;
+    padding-left: 15px;
+    margin-left: 5px;
+}
+
 .appPopoverMenu {
     display: none;
     background: rgba(243, 243, 243, 0.89);

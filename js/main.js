@@ -6,12 +6,14 @@ $(document).ready(function () {
 
     $("html").hide().fadeIn(3000);
 
-    var $appPopoverMenu = $(".appPopoverMenu");
-    var $appPopover     = $(".appPopover");
-    var $wallpaper      = $(".wallpaper");
-    var $launcher       = $(".launcher");
-    var $appContainer   = $(".apps", $appPopoverMenu);
-    var $appTemplate    = $(".template", $appContainer).hide().removeClass("template");
+    var $appPopoverMenu      = $(".appPopoverMenu")
+       , $appPopover         = $(".appPopover")
+       , $wallpaper          = $(".wallpaper")
+       , $launcher           = $(".launcher")
+       , $appContainer       = $(".apps", $appPopoverMenu)
+       , $favLauncher        = $(".favoriteApps", $launcher)
+       , $appTemplate        = $(".template", $appContainer).hide().removeClass("template")
+       , $favAppTemplate     = $(".template", $favLauncher).hide().removeClass("template");
 
     // open app popover
     $appPopover.on("click", function () {
@@ -27,7 +29,9 @@ $(document).ready(function () {
         renderAppInUI({
             appObj: cApp,
             container: $appContainer,
-            template: $appTemplate
+            template: $appTemplate,
+            favTemplate: $favAppTemplate,
+            favLauncher: $favLauncher
         });
     }
 });
