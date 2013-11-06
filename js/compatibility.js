@@ -5,16 +5,19 @@
  *
  * */
 
-var foo = function () {
-    console.log("Warning: This page must be loaded in Johnny's Web view");
-};
+(function (window) {
+    var foo = function () {
+        console.log("Warning: This page must be loaded in Johnny's Web view");
+    };
 
-var functions = [
-    "setWindowFlags",
-    "setWindowState"
-];
+    var functions = [
+        "setWindowFlags",
+        "setWindowState"
+    ];
 
-var $API = {};
-for (var i = 0; i < functions.length; ++i) {
-   $API[functions[i]] = foo; 
-}
+    if ($API) { return; }
+    window.$API = {};
+    for (var i = 0; i < functions.length; ++i) {
+       $API[functions[i]] = foo; 
+    }
+})(window);
