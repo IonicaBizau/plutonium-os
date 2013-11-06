@@ -17,3 +17,6 @@
 .text-left      { text-align: left;     }
 .text-right     { text-align: right;    }
 
+/* floats */
+.f-right { float: right; }
+.f-left  { float: left;  }

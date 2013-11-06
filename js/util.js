@@ -1,5 +1,14 @@
 var installedApps = [
     {
+        name: "Files",
+        icon: {
+            type: "class",
+            value: "fa fa-folder-o",
+        },
+        favorite: true,
+        run: "nautilus"
+    },
+    {
         name: "Github",
         icon: {
             type: "class",
