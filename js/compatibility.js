@@ -15,7 +15,7 @@
         "setWindowState"
     ];
 
-    if ($API) { return; }
+    if (typeof $API !== "undefined") { return; }
     window.$API = {};
     for (var i = 0; i < functions.length; ++i) {
        $API[functions[i]] = foo; 
