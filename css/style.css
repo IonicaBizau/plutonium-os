@@ -8,15 +8,6 @@ html, body {
     overflow: hidden;
 }
 
-.unselectable {
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    -khtml-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-
 div { cursor: default; }
 
 /* desktop  */
@@ -74,7 +65,7 @@ div { cursor: default; }
     font-size: 14px;
 }
 
-.app {
+.appPopoverMenu .app {
     text-align: center;
     width: 20%;
     height: 85px;
@@ -83,6 +74,11 @@ div { cursor: default; }
     margin: 3px;
     padding: 5px;
     background: rgba(247, 247, 247, 0.45);
+}
+
+.appPopover:hover,
+.favoriteApps .app:hover {
+    color: orange;
 }
 
 /* clock */
