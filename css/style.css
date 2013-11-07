@@ -1,3 +1,4 @@
+@import url(http://fonts.googleapis.com/css?family=Open+Sans:400,700,800,300);
 @import url("../font-awesome/css/font-awesome.min.css");
 @import url("./utils.css");
 
@@ -87,11 +88,13 @@ div { cursor: default; }
 /* clock */
 .clock {
     color: white;
-    font-family: Arial;
+    font-family: 'Open Sans', sans-serif;
     position: absolute;
     text-shadow: 2px 2px 1px black;
     top: 40px;
+    font-weight: 300;
     left: 40px;
 }
-.time { font-size: 6em; }
+
+.time { font-size: 5em; }
 .date { font-size: 3em; }
