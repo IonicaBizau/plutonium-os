@@ -18,6 +18,15 @@ var installedApps = [
         run: "nautilus &"
     },
     {
+        name: "Terminal",
+        icon: {
+            type: "class",
+            value: "fa fa-terminal",
+        },
+        favorite: true,
+        run: "gnome-terminal &"
+    },
+    {
         name: "Github",
         icon: {
             type: "class",
