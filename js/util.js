@@ -1,3 +1,7 @@
+window.onerror = function () {
+    $API.debug(JSON.stringify(arguments));
+};
+
 var $appPopoverMenu
    , $appPopover
    , $wallpaper
