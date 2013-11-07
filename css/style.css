@@ -83,3 +83,15 @@ div { cursor: default; }
     padding: 5px;
     background: rgba(247, 247, 247, 0.45);
 }
+
+/* clock */
+.clock {
+    color: white;
+    font-family: Arial;
+    position: absolute;
+    text-shadow: 2px 2px 1px black;
+    top: 40px;
+    left: 40px;
+}
+.time { font-size: 6em; }
+.date { font-size: 3em; }

@@ -42,4 +42,15 @@ $(document).ready(function () {
             });
         }
     }
+
+    var $time = $(".time");
+    var $date = $(".date");
+    setInterval(function () {
+        var Now  = new Date();
+        var time = Now.toTimeString().substring(0, 8);
+        var date = Now.toDateString();
+
+        $time.text(time);
+        $date.text(date);
+    }, 1000);
 });
