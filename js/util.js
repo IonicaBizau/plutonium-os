@@ -15,7 +15,7 @@ var installedApps = [
             value: "fa fa-folder-o",
         },
         favorite: true,
-        run: "nautilus"
+        run: "nautilus &"
     },
     {
         name: "Github",
@@ -24,7 +24,7 @@ var installedApps = [
             value: "fa fa-github",
         },
         favorite: true,
-        run: "chromium-browser http://github.com"
+        run: "chromium-browser http://github.com &"
     },
     {
         name: "Bitbucket",
@@ -33,7 +33,7 @@ var installedApps = [
             value: "fa fa-bitbucket",
         },
         favorite: true,
-        run: "chromium-browser http://bitbucket.com"
+        run: "chromium-browser http://bitbucket.com &"
     },
     {
         name: "Facebook",
@@ -41,7 +41,7 @@ var installedApps = [
             type: "class",
             value: "fa fa-facebook",
         },
-        run: "chromium-browser http://facebook.com"
+        run: "chromium-browser http://facebook.com &"
     },
     {
         name: "Facebook",
@@ -50,7 +50,7 @@ var installedApps = [
             value: "fa fa-facebook",
         },
         favorite: true,
-        run: "chromium-browser http://facebook.com"
+        run: "chromium-browser http://facebook.com &"
     },
 ];
 
