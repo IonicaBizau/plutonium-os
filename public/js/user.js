@@ -70,6 +70,9 @@ $(document).ready(function () {
 
         var $li = $(this);
 
+        $(".user-sites li").removeClass("active");
+        $li.addClass("active");
+
         // get site information
         var cSite = $li.data("info") || {};
 
