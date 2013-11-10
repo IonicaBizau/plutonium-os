@@ -3,7 +3,9 @@ $(document).ready(function () {
     $("form").on("submit", function () {
 
         // build jsonData
-        var jsonData = {};
+        var jsonData = {
+            id: location.search.substring(4)
+        };
 
         // get form
         var $form = $(this);

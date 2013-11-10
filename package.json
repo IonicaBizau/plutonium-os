@@ -11,6 +11,7 @@
     "cookies"               : "*",
     "keygrip"               : "*",
     "mongodb"               : "*",
+    "mandrill-api"          : "*",
     "johnnys-node-static"   : "*",
     "request"               : "*"
   },
