@@ -107,7 +107,7 @@ $(document).ready(function () {
         // set text
         $iframe.text("This browser doesn't support iframe.");
         // set src
-        $iframe.attr("src", location.origin + "/api/embed?id" + cSite._id);
+        $iframe.attr("src", location.origin + "/api/embed?id=" + cSite._id);
         // and get its html
         $(".embed-code").val($iframe[0].outerHTML);
 
