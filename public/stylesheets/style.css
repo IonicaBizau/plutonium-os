@@ -115,6 +115,16 @@ body{
     bottom: 0;
 }
 
+.select-site {
+    position: absolute;
+    top: 50px;
+    left: 240px;
+}
+
+.select-site img {
+    height: 210px;
+}
+
 /* overlays*/
 .overlays { height: 100%; }
 .overlays > .sidebar-loading {

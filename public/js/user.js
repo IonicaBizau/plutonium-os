@@ -9,6 +9,10 @@ $(document).ready(function () {
     // stop details loading
     Loading.stop({which: ".overlays > .details-loading"});
 
+    // show "select a site" div
+    $(".select-site").show();
+    $(".site-details").hide();
+
     // form submit
     $("form").on("submit", function () {
 
@@ -75,6 +79,9 @@ $(document).ready(function () {
 
         // get site information
         var cSite = $li.data("info") || {};
+
+        $(".site-details").show();
+        $(".select-site").hide();
 
         // show only the correct divs
         $(".insert-site").hide();
