@@ -143,13 +143,14 @@ body{
 .overlays > .details-loading {
     background: white;
     top: 51px;
-    left: 200px;
+    left: 225px;
     z-index: 99999;
     position: absolute;
     opacity: 0.7;
     text-align: center;
     bottom: 0;
     right: 0;
+    padding-top: 30px;
 }
 
 .overlays > .details-loading > .spinner {

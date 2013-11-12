@@ -40,10 +40,13 @@ $(document).ready(function () {
         $.ajax({
             // type post
             type: "POST",
+
             // to url
             url: formUrl,
+
             // with data
             data: jsonData,
+
             // set the success handler
             success: function (data) {
                 // show success message
@@ -51,16 +54,27 @@ $(document).ready(function () {
 
                 // stop details spinner
                 Loading.stop({which: ".overlays > .details-loading"});
+                
+                // animate to the error
+                $(".right-container").animate({scrollTop:0}, 400);
             },
+
             // set the error handler
             error: function (data) {
+
                 // get the json response
                 data = data.responseJSON;
+
                 // and show message
                 showMessage("danger", data.error || data, "prepend", $form);
+
+                // animate to the error
+                $(".right-container").animate({scrollTop:0}, 400);
+
                 // stop details spinner
                 Loading.stop({which: ".overlays > .details-loading"});
             },
+
             // with data type: json
             dataType: "json"
         });
