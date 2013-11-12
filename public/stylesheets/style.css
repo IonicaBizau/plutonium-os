@@ -106,13 +106,14 @@ body{
 
 /* right */
 .right-container {
-    left: 240px;
+    left: 225px;
     top: 51px;
-    position:absolute;
+    position: absolute;
     overflow-y: auto;
     overflow-x: hidden;
     right: 0;
     bottom: 0;
+    padding: 10px;
 }
 
 .select-site {
