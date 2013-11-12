@@ -161,7 +161,26 @@
                                         <strong>Warning!</strong> This cannot be undone.
                                     </label>
                                     <div class="col-md-6">
-                                        <button class="btn btn-block btn-lg btn-danger btn-delete">Delete this site</button>
+                                        <a href="#deleteSiteModal" role="button" class="btn btn-block btn-lg btn-danger" data-toggle="modal">
+                                            <i class="icon-trash"></i> Delete this site
+                                        </a>
+                                        <div class="modal fade" id="deleteSiteModal" role="dialog" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                                        <h4 class="modal-title">Ordner / Liste wirklich löschen?</h4>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <p>Es werden nur Ordner und Suchfilter gelöscht. Die Daten bleiben im System.</p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button class="btn btn-danger btn-delete-list btn-delete"><i class="icon-trash"></i> Löschen</button>
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Abbrechen</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
