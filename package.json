@@ -1,0 +1,23 @@
+{
+  "name": "yahoo-messenger",
+  "version": "0.0.0",
+  "description": "A NodeJS application based on the yahoo-messenger-api module: https://github.com/IonicaBizau/yahoo-messenger-api",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/IonicaBizau/yahoo-messenger.git"
+  },
+  "keywords": [
+    "yahoo",
+    "messenger",
+    "node"
+  ],
+  "author": "Ionica Bizau <bizauionica@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/IonicaBizau/yahoo-messenger/issues"
+  }
+}
