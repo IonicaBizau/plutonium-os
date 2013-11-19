@@ -17,6 +17,9 @@ JohnnysStatic.setRoutes({
     },
     "/contacts/": {
         "url": "/html/logged_in/contacts.html"
+    },
+    "/login/": {
+        "url": "/html/login/login.html"
     }
 })
 

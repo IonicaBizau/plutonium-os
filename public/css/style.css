@@ -1,0 +1,12 @@
+
+
+h1.title {
+    text-align: center;
+    font-family: sans;
+    font-size: 50px;
+}
+
+h1.title > small {
+    font-size: 25px;
+    font-weight: 300;
+}
