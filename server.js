@@ -10,10 +10,13 @@ var JohnnysStatic = require('johnnys-node-static'),
 var port = 8080;
 
 // set file variable
-JohnnysStatic.setStaticServer({root: "./public"});
+JohnnysStatic.setStaticServer({root: __dirname + "/public"});
 JohnnysStatic.setRoutes({
     "/": {
-        "html": "/html/index.html"
+        "url": "/html/index.html"
+    },
+    "/contacts/": {
+        "url": "/html/logged_in/contacts.html"
     }
 })
 
