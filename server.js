@@ -21,7 +21,7 @@ JohnnysStatic.setRoutes({
 })
 
 // require apis
-var apis = require("./lib/api");
+var apis = require(__dirname + "/lib/api");
 
 // create server
 http.createServer(function(req, res) {
