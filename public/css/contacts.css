@@ -12,6 +12,7 @@ table.contact_list tr.contact { background: red; cursor: pointer; }
 table.contact_list tr.contact:hover,
 table.contact_list tr.contact.selected { background: blue; }
 table.contact_list { border-spacing: 0; }
+table.contact_list tr.contact .name { font-weight: bold; }
 .empty_divH40px { height: 40px; }
 
 /* actions */
