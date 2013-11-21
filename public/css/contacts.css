@@ -29,3 +29,5 @@ div.contact_view {
     overflow: auto;
     background: yellow;
 }
+
+.trans-linear { -webkit-transition: all 300ms linear; }
