@@ -1,11 +1,7 @@
 body { margin: 0; background: orange; font-family: sans;}
-html, body { height: 100%; }
+/*html, body { height: 100%; }*/
 
 /* contact list table */
-div.contact_view {
-    height: calc(100% - 20px);
-    background: yellow;
-}
 table.contact_list { width: 100%; }
 table.contact_list tr.contact > td { border-bottom: 1px solid; }
 table.contact_list tr.contact { background: red; cursor: pointer; }
@@ -13,7 +9,6 @@ table.contact_list tr.contact:hover,
 table.contact_list tr.contact.selected { background: blue; }
 table.contact_list { border-spacing: 0; }
 table.contact_list tr.contact .name { font-weight: bold; }
-.empty_divH40px { height: 40px; }
 
 /* actions */
 div.actions {
@@ -23,4 +18,14 @@ div.actions {
     position: fixed;
     right: 0;
     left: 0;
+}
+
+div.contact_view {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 40px;
+    overflow: auto;
+    background: yellow;
 }
