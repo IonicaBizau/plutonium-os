@@ -154,6 +154,10 @@ body {
   background-image: linear-gradient(to bottom, #545454, #434343);
   -webkit-box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  position: fixed;
+  right: 0;
+  left: 0;
+  bottom: 0;
 }
 .cart-bottom > .cart-button {
   float: right;
