@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "johnnys-node-static":  "*",
+    "yahoomessenger":       "*",
     "request":              "*"
   },
   "repository": {
