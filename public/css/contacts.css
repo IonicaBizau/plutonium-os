@@ -116,6 +116,8 @@ body {
     height: 44px;
     width: 44px;
     border-radius: 3px;
+    background: url("/images/1.jpeg");
+    background-size: 100% 100%;
 }
 .cart-item-pic:before {
     content: '';
