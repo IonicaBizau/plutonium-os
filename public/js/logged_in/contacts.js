@@ -1,4 +1,14 @@
 $(document).ready(function () {
+    
+    $(document).on("click", ".group", function () {
+        var $clickedGroup = $(this);
+        var $next = $clickedGroup.next();
+        while ($next.hasClass("friend") && !$next.hasClass("template")) {
+            $next.toggle();
+            $next = $next.next();
+        }
+    });
+
     // get the contacts
     $.ajax({
         type: "GET",
