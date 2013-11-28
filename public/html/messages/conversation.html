@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title></title>
+    </head>
+    <body>
+        <script>
+            if (!confirm("Do you want to talk with " + location.search.substring(location.search.indexOf("?id") + 4) + "?")) {
+                $API.closeWindow();
+            }
+        </script>
+    </body>
+</html>

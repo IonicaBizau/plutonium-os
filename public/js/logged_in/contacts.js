@@ -15,6 +15,9 @@ $(document).ready(function () {
             thisGroup.expanded = false;
         }
         localStorage.groups = JSON.stringify(groups);
+    }).on("dblclick", ".friend", function () {
+        var friendId = $(this).attr("data-friend-id");
+        $API.runBash('johnnys-webview http://' + window.location.host + '/html/messages/conversation.html?id=' + friendId +  ' &');
     });
 
     function toggleFriendsFromGroup (options) {
@@ -62,6 +65,7 @@ $(document).ready(function () {
                     var $newFriend = $friendTemplate.clone().removeClass("template");
                     // set the friend name
                     $newFriend.find(".friend-name").text(friend);
+                    $newFriend.attr("data-friend-id", friend);
                     // set the avatar
                     // TODO How can we get the Yahoo avatar using the Yahoo API
                     $newFriend.find(".avatar").attr("src", "http://www.imvisible.ro/getAvatar.php?id=" + friend);
