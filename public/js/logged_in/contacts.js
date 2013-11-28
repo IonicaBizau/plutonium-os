@@ -2,12 +2,29 @@ $(document).ready(function () {
     
     $(document).on("click", ".group", function () {
         var $clickedGroup = $(this);
-        var $next = $clickedGroup.next();
+        toggleFriendsFromGroup({group: $clickedGroup});
+        var groups = JSON.parse(localStorage.groups || "{}");
+        var groupName = $clickedGroup.attr("data-group");
+        var thisGroup = groups[groupName] || {};
+        groups[groupName] = thisGroup;
+        if (thisGroup.expanded === false) {
+            thisGroup.expanded = true;
+        } else if (thisGroup.expanded === true) {
+            thisGroup.expanded = false;
+        } else if (thisGroup.expanded === undefined) {
+            thisGroup.expanded = false;
+        }
+        localStorage.groups = JSON.stringify(groups);
+    });
+
+    function toggleFriendsFromGroup (options) {
+        var $group = options.group;
+        var $next = $group.next();
         while ($next.hasClass("friend") && !$next.hasClass("template")) {
             $next.toggle();
             $next = $next.next();
         }
-    });
+    }
 
     // get the contacts
     $.ajax({
@@ -36,6 +53,7 @@ $(document).ready(function () {
                 $newGroup.find(".group-name").text(group);
                 // set the friend count for each group
                 $newGroup.find(".friend-count").text(Object.keys(groups.friendsList[group]).length);
+                $newGroup.attr("data-group", group);
                 // append the $newGroup after the group template
                 $groupTemplate.after($newGroup);
                 // each friend in the current group
@@ -52,6 +70,11 @@ $(document).ready(function () {
                     // append the new friend after the current group
                     $newGroup.after($newFriend);
                 }
+            }
+            var lsGroups = JSON.parse(localStorage.groups || "{}");
+            for (var gr in lsGroups) {
+                if (lsGroups[gr].expanded) continue;
+                toggleFriendsFromGroup({group: $("[data-group='" + gr + "'].group")});
             }
         },
         // and yes, it's a json response
