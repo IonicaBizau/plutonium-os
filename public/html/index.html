@@ -9,8 +9,9 @@
         Click <a href="#" id="login">here</a> to login.
         <script>
             document.getElementById("login").addEventListener("click", function () {
-               $API.runBash('johnnys-webview http://' + window.location.host + '/html/login/login.html &');
-               return false; 
+               $API.runBash('johnnys-webview http://' + window.location.host + '/html/login/login.html 400 500 &');
+               $API.closeWindow();
+               return false;
             });
         </script>
     </body>
