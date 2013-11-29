@@ -1,0 +1,16 @@
+body {
+    font-family: "Open Sans", sans-serif, cursive;
+    color: white;
+    text-shadow: 3px 3px 1px black;
+}
+
+.text-center { text-align: center; }
+h1.doc-title { font-weight: lighter; }
+.bold { font-weight: bold; }
+
+.doc-copyright {
+}
+
+body.gray {
+    background: url("/images/pattern-9cr7.png");
+}
