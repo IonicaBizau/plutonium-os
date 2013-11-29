@@ -61,6 +61,12 @@ $(document).ready(function () {
                 $groupTemplate.after($newGroup);
                 // each friend in the current group
                 for (var friend in cGroup) {
+                    if (friend.indexOf("@") !== -1) {
+                        friend = friend.substring(0, friend.indexOf("@"));
+                        cGroup[friend] = {
+                            username: friend
+                        };
+                    }
                     // create a new friend jQuery element from the friend template
                     var $newFriend = $friendTemplate.clone().removeClass("template");
                     // set the friend name
