@@ -7,9 +7,15 @@
     <body>
         Welcome to <strong>Johnny's Messenger!</strong>
         Click <a href="#" id="login">here</a> to login.
+        Or are you already logged in? Click <a id="contacts" href="#">here</a>.
         <script>
             document.getElementById("login").addEventListener("click", function () {
                $API.runBash('johnnys-webview http://' + window.location.host + '/html/login/login.html 400 500 &');
+               $API.closeWindow();
+               return false;
+            });
+            document.getElementById("contacts").addEventListener("click", function () {
+               $API.runBash('johnnys-webview http://' + window.location.host + '/html/logged_in/contacts.html 300 500 &');
                $API.closeWindow();
                return false;
             });

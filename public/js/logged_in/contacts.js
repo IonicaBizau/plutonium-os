@@ -90,4 +90,12 @@ $(document).ready(function () {
         // and yes, it's a json response
         dataType: "json"
     });
+
+    /*
+     *  Clicking on 'About this app' link
+     * */
+    $("a.about").on("click", function () {
+        $API.runBash('johnnys-webview http://' + window.location.host + '/html/docs/about.html 400 300 &');
+        return false;
+    });
 });
