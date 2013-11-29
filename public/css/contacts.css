@@ -219,3 +219,5 @@ h1, h2, h3, h4, h5, h6, span
 h1:hover, h2:hover, h3:hover,
 h4:hover, h5:hover, h6:hover,
 span:hover { cursor: default; }
+
+.cart-top a { color: #aaa; font-size: 10px; }
