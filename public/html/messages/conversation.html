@@ -3,12 +3,11 @@
     <head>
         <meta charset="UTF-8">
         <title></title>
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="/js/jquery-1.8.3.min.js"></script>
+        <script src="/js/messages/conversation.js"></script>
     </head>
     <body>
-        <script>
-            if (!confirm("Do you want to talk with " + location.search.substring(location.search.indexOf("?id") + 4) + "?")) {
-                $API.closeWindow();
-            }
-        </script>
+        <textarea id="" name="" cols="30" rows="10"></textarea>
     </body>
 </html>

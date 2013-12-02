@@ -1,3 +1,8 @@
+var Conversation = {
+    start: function (friendId) {
+        $API.runBash('johnnys-webview http://' + window.location.host + '/html/messages/conversation.html?id=' + friendId +  ' &');
+    }
+};
 $(document).ready(function () {
     
     $(document).on("click", ".group", function () {
@@ -17,7 +22,7 @@ $(document).ready(function () {
         localStorage.groups = JSON.stringify(groups);
     }).on("dblclick", ".friend", function () {
         var friendId = $(this).attr("data-friend-id");
-        $API.runBash('johnnys-webview http://' + window.location.host + '/html/messages/conversation.html?id=' + friendId +  ' &');
+        Conversation.start(friendId);
     });
 
     function toggleFriendsFromGroup (options) {
@@ -97,5 +102,16 @@ $(document).ready(function () {
     $("a.about").on("click", function () {
         $API.runBash('johnnys-webview http://' + window.location.host + '/html/docs/about.html 400 300 &');
         return false;
+    });
+
+    /*
+     *
+     *  Web sockets
+     *  */
+
+    var socket = io.connect('//localhost:8080');
+
+    socket.on('conversation.start', function(data) {
+        Conversation.start(data.friendId);
     });
 });

@@ -27,7 +27,7 @@ JohnnysStatic.setRoutes({
 var apis = require(__dirname + "/lib/api");
 
 // create server
-http.createServer(function(req, res) {
+var server = http.createServer(function(req, res) {
 
     // get the url
     var pathName = Url.parse(req.url, true).pathname;
@@ -76,3 +76,12 @@ http.createServer(function(req, res) {
 
 // print some output
 console.log("Johnny's Statique running at http://localhost:%d", port);
+
+// Socket.io server listens to our app
+var io = require('socket.io').listen(server);
+
+io.sockets.on('connection', function(socket) {
+    setTimeout(function () {
+        socket.emit("conversation.start", {friendId: "bizauionica"});
+    }, 5000);
+});
