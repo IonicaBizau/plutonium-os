@@ -21,7 +21,7 @@ JohnnysStatic.setRoutes({
     "/login/": {
         "url": "/html/login/login.html"
     }
-})
+});
 
 // require apis
 var apis = require(__dirname + "/lib/api");
