@@ -3,7 +3,7 @@
 // $API.setWindowFlags("UNDECORATED");
 var SCREEN_SIZE     = $API.getScreenSize();
 var WINDOW_WIDTH    = SCREEN_SIZE.width;
-var WINDOW_HEIGHT   = 30;
+var WINDOW_HEIGHT   = 60;
 var WINDOW_TOP      = SCREEN_SIZE.height - WINDOW_HEIGHT;
 
 $API.debug(WINDOW_TOP);
