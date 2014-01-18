@@ -9,6 +9,7 @@
   "dependencies": {
     "johnnys-node-static":  "*",
     "yahoomessenger":       "*",
+    "socket.io":            "*",
     "request":              "*"
   },
   "repository": {
