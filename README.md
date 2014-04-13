@@ -1,4 +1,4 @@
-yahoo-messenger
+Johnny's Messenger
 ===============
 
-A NodeJS application based on the yahoo-messenger-api module: https://github.com/IonicaBizau/yahoo-messenger-api
+Yahoo! Messsenger for Linux based on Johnny's Webview.
