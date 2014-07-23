@@ -8,11 +8,11 @@
     "start": "node app.js"
   },
   "dependencies": {
-    "cookies"               : "*",
-    "keygrip"               : "*",
+    "cookies"               : "0.4.0",
+    "keygrip"               : "0.2.4",
     "mongodb"               : "*",
     "mandrill-api"          : "*",
-    "johnnys-node-static"   : "*",
+    "johnnys-node-static"   : "0.1.2",
     "request"               : "*"
   },
   "keywords": [
