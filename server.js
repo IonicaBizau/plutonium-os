@@ -1,26 +1,20 @@
 // require config, and set its value into a magic global variable
-var Url = require('url');
 
 // require node-static
-var Statique = require('statique'),
-  http = require('http'),
-  util = require('util');
+var Statique = require('statique')
+  , http = require('http')
+  , util = require('util')
+  , Url = require('url')
 
 // set webroot
-var port = 8080;
+var port = 9000;
 
 // set file variable
 Statique.server({root: __dirname + "/public"});
 Statique.setRoutes({
-    "/": {
-        "url": "/html/index.html"
-    },
-    "/contacts/": {
-        "url": "/html/logged_in/contacts.html"
-    },
-    "/login/": {
-        "url": "/html/login/login.html"
-    }
+    "/": "/html/index.html"
+  , "/contacts/": "/html/logged_in/contacts.html"
+  , "/login/": "/html/login/login.html"
 });
 
 // require apis
