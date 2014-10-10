@@ -3,7 +3,8 @@ echo "Stopping already running processes"
 ./stop.sh
 node app &
 echo "Main server started"
-node sample-app/server 5000 &
+node apps/sample-app/server 5000 &
+node apps/terminal/terminal &
 echo "Sample application started"
 echo "Sleeping 3 seconds"
 sleep 3
