@@ -1,5 +1,5 @@
 window.onerror = function () {
-    $API.debug(JSON.stringify(arguments));
+    BAT.debug(JSON.stringify(arguments));
 };
 
 var $appPopoverMenu
@@ -105,5 +105,5 @@ function renderAppInUI (options) {
  *  Johnnys webview
  * */
 function runCommand (options) {
-    $API.runBash(options.command);
+    BAT.runBash(options.command);
 }

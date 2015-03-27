@@ -1,6 +1,6 @@
 /*
- *  This file create the $API object 
- *  to prevent errors in browser when not openning the 
+ *  This file create the BAT object
+ *  to prevent errors in browser when not openning the
  *  web page in the Johnny's Webview.
  *
  * */
@@ -15,9 +15,9 @@
         "setWindowState"
     ];
 
-    if (typeof $API !== "undefined") { return; }
-    window.$API = {};
+    if (typeof BAT !== "undefined") { return; }
+    window.BAT = {};
     for (var i = 0; i < functions.length; ++i) {
-       $API[functions[i]] = foo; 
+       BAT[functions[i]] = foo;
     }
 })(window);

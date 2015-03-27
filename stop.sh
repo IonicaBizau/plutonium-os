@@ -1,1 +1,1 @@
-pkill johnnys-webview
+pkill bat

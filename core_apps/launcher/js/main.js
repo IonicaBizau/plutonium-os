@@ -1,14 +1,16 @@
-// $API.setWindowState("FULLSCREEN");
-// $API.setWindowState("MAXIMIZED");
-// $API.setWindowFlags("UNDECORATED");
-var SCREEN_SIZE     = $API.getScreenSize();
+// BAT.setWindowState("FULLSCREEN");
+// BAT.setWindowState("MAXIMIZED");
+// BAT.setWindowFlags("UNDECORATED");
+var SCREEN_SIZE     = BAT.getScreenSize();
 var WINDOW_WIDTH    = SCREEN_SIZE.width;
 var WINDOW_HEIGHT   = 60;
 var WINDOW_TOP      = SCREEN_SIZE.height - WINDOW_HEIGHT;
 
-$API.debug(WINDOW_TOP);
-$API.resize(WINDOW_WIDTH, WINDOW_HEIGHT);
-$API.setWindowPosition(0, WINDOW_TOP);
+BAT.debug(WINDOW_HEIGHT);
+BAT.debug(WINDOW_WIDTH);
+BAT.debug(WINDOW_TOP);
+BAT.resize(WINDOW_WIDTH, WINDOW_HEIGHT);
+BAT.setWindowPosition(0, WINDOW_TOP);
 
 $(document).ready(function () {
 

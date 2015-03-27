@@ -1,8 +1,11 @@
-// $API.setWindowState("FULLSCREEN");
-$API.setWindowState("MAXIMIZED");
-$API.setWindowFlags("UNDECORATED");
+// BAT.setWindowState("FULLSCREEN");
+BAT.setWindowState("MAXIMIZED");
+BAT.setWindowFlags("UNDECORATED");
 
 $(document).ready(function () {
+
+    var SCREEN_SIZE     = BAT.getScreenSize();
+    BAT.resize(SCREEN_SIZE.width, SCREEN_SIZE.height);
 
     $(document).on('dragstart', "img", function(event) { event.preventDefault(); });
     $("html").hide().fadeIn(3000);
