@@ -29,5 +29,18 @@
             <div class="time"></div>
             <div class="date"></div>
         </div>
+
+        <div class="projects">
+            <div data-exec="chromium-browser &">Browser</div>
+            <div data-exec="gnome-terminal &">Terminal</div>
+        </div>
+        <script>
+            var elms = document.querySelectorAll("[data-exec]");
+            for (var i = 0; i < elms.length; ++i) {
+                elms[i].addEventListener("click", function () {
+                    BAT.runBash(this.getAttribute("data-exec"));
+                });
+            }
+        </script>
     </body>
 </html>

@@ -94,3 +94,37 @@ div { cursor: default; }
 
 .time { font-size: 5em; }
 .date { font-size: 3em; }
+
+.projects {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+}
+
+.projects > div {
+    padding: 13px;
+    background: white;
+}
+
+.projects > div:first-of-type {
+    border-radius: 4px 4px 0 0;
+}
+
+.projects > div:last-of-type {
+    border-radius: 0 0 4px 4px;
+}
+
+.projects > div:hover {
+    background: #EFEFEF;
+}
+
+
+.projects {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    z-index: 99999;
+
+}
+
+
