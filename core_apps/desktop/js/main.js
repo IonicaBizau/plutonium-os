@@ -1,6 +1,5 @@
 // BAT.setWindowState("FULLSCREEN");
 BAT.setWindowState("MAXIMIZED");
-BAT.setWindowFlags("UNDECORATED");
 
 $(document).ready(function () {
 
@@ -10,7 +9,7 @@ $(document).ready(function () {
     $(document).on('dragstart', "img", function(event) { event.preventDefault(); });
     $("html").hide().fadeIn(3000);
 
-    $appPopoverMenu      = $(".appPopoverMenu");
+    $appPopoverMenu     = $(".appPopoverMenu");
     $appPopover         = $(".appPopover");
     $wallpaper          = $(".wallpaper");
     $launcher           = $(".launcher");
