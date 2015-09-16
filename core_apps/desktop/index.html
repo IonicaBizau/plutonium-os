@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <title>My OS</title>
+        <script src="js/jquery.min.js"></script>
+        <script src="js/util.js"></script>
+        <script src="js/compatibility.js"></script>
+        <script src="js/main.js"></script>
+    </head>
+    <body class="unselectable">
+        <div class="desktop">
+            <div class="wallpaper">
+                <img src="images/wallpaper.jpg" alt=""/>
+            </div>
+        </div>
+        <div class="appPopoverMenu">
+            <div class="apps">
+                <div class="app hand template">
+                    <i class="" data-field="icon"></i>
+                    <div class="name hand" data-field="name"></div>
+                </div>
+            </div>
+        </div>
+        <!-- TODO Separated app -->
+        <!-- Clock -->
+        <div class="clock">
+            <div class="time"></div>
+            <div class="date"></div>
+        </div>
+
+        <div class="projects">
+            <div data-exec="chromium-browser &">Browser</div>
+            <div data-exec="gnome-terminal &">Terminal</div>
+        </div>
+        <script>
+            var elms = document.querySelectorAll("[data-exec]");
+            for (var i = 0; i < elms.length; ++i) {
+                elms[i].addEventListener("click", function () {
+                    BAT.runBash(this.getAttribute("data-exec"));
+                });
+            }
+        </script>
+    </body>
+</html>

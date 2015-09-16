@@ -1,7 +1,0 @@
-{
-    installed: {
-        "sample-application": {
-            dummy: true
-        }
-    }
-}
