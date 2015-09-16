@@ -1,4 +1,6 @@
-KindlyOS
-========
+Electron OS
+===========
 
-A new Linux interface written in HTML, CSS and JS based on Johnny's Webview.
+An operating-system for the 21st century.
+
+This is powered by Linux and Electron.
