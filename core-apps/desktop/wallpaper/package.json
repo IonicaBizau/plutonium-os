@@ -1,0 +1,11 @@
+{
+  "name": "electron-os",
+  "description": "An operating-system for the 21st century.",
+  "version": "1.0.0",
+  "devDependencies": {
+    "electron-prebuilt": "^0.31.2"
+  },
+  "scripts": {
+    "start": "electron app --debug=5858"
+  }
+}
