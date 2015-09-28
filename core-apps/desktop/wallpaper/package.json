@@ -6,6 +6,6 @@
     "electron-prebuilt": "^0.31.2"
   },
   "scripts": {
-    "start": "electron app --debug=5858"
+    "start": "electron app"
   }
 }

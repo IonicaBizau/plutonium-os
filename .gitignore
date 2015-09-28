@@ -1,6 +1,5 @@
 *.swp
-*.log
+*.swo
 *~
-*.tmp
-
-/node_modules
+*.log
+node_modules

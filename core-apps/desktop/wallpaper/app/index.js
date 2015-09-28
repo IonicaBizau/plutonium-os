@@ -1,6 +1,6 @@
 var App = require('app')
   , BrowserWindow = require('browser-window')
-  , Resolution = require("resolution")
+  , Resolution = require("screenres")
   ;
 
 console.log(11);
@@ -18,7 +18,7 @@ App.on('window-all-closed', function() {
   }
 });
 
-var res = Resolution();
+var res = Resolution.get();
 
 App.on('ready', function() {
     mainWindow = new BrowserWindow({
