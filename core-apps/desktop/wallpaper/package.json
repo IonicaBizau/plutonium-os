@@ -3,7 +3,9 @@
   "description": "An operating-system for the 21st century.",
   "version": "1.0.0",
   "devDependencies": {
-    "electron-prebuilt": "^0.31.2"
+    "electron-prebuilt": "^0.31.2",
+    "electron-rebuild": "^1.0.0",
+    "screenres": "ionicabizaukitchen/screenres"
   },
   "scripts": {
     "start": "electron app"
