@@ -34,4 +34,6 @@ App.on('ready', function() {
     mainWindow.on('closed', function() {
         mainWindow = null;
     });
+    console.log(">", mainWindow.id);
+    console.log(mainWindow);
 });
