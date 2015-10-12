@@ -1,6 +1,5 @@
 var App = require('app')
   , BrowserWindow = require('browser-window')
-  , Resolution = require("resolution")
   ;
 
 console.log(11);
