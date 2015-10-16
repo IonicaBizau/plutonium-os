@@ -1,13 +1,13 @@
 var App = require('app')
   , BrowserWindow = require('browser-window')
   , Resolution = require("screenres")
+  , Messager = require("messager")
   ;
-
-console.log(11);
 
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is GCed.
 var mainWindow = null;
+var SERVER_PATH = Abs("~/.plutonium/shell/wallpaper.sock")
 
 // Quit when all windows are closed.
 App.on('window-all-closed', function() {
