@@ -1,11 +1,11 @@
 {
-  "name": "electron-os",
-  "description": "An operating-system for the 21st century.",
+  "name": "launcher",
   "version": "1.0.0",
-  "devDependencies": {
-    "electron-prebuilt": "^0.31.2"
-  },
+  "description": "",
+  "main": "index.js",
   "scripts": {
     "start": "electron app --enable-transparent-visuals --disable-gpu"
-  }
+  },
+  "author": "",
+  "license": "ISC"
 }

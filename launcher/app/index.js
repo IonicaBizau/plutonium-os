@@ -25,6 +25,7 @@ App.on('ready', function() {
       , y: 10
       , x: 35
       , frame: false
+      , "skip-taskbar": true
    //   , type: "desktop"
       , "always-on-top": true
       , transparent: true
@@ -36,5 +37,8 @@ App.on('ready', function() {
     //mainWindow.openDevTools();
     mainWindow.on('closed', function() {
         mainWindow = null;
+    });
+    mainWindow.on("focus", function () {
+        console.log(">");
     });
 });
