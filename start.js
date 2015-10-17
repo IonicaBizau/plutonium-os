@@ -17,9 +17,11 @@ if (IsThere(SERVER_PATH)) {
 var server = Messager.Server(SERVER_PATH);
 server.on("ready", function () {
     console.log("Plutonium Shell server is ready.");
-    Electroner(WALLPAPER_PATH);
     Electroner(LAUNCHER_PATH, {
         "enable-transparent-visuals": true
       , "disable-gpu": true
     });
+});
+server.on("launcherReady", function () {
+    Electroner(WALLPAPER_PATH);
 });
