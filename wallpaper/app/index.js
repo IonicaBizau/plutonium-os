@@ -1,4 +1,5 @@
-var Resolution = require("screenres")
+var Plutonium = require("plutonium-core")
+  , Resolution = Plutonium.Resolution
   , Messager = require("messager")
   , Abs = require("abs")
   , Electronify = require("electronify")
