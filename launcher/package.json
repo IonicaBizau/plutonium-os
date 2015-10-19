@@ -7,5 +7,8 @@
     "start": "electron app --enable-transparent-visuals --disable-gpu"
   },
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "plutonium-core": "ssh://IonicaBizau@bitbucket.org:IonicaBizau/plutonium-core.git"
+  }
 }

@@ -1,38 +1,39 @@
 var Electronify = require("electronify")
-  , Messager = require("messager")
-  , Abs = require("abs")
-  , Fs = require("fs")
   , IsThere = require("is-there")
+  , Gkm = require("gkm")
+  , Api = require("./api")
   ;
 
-const LAUNCHER_PATH = Abs("~/.plutonium/shell/launcher.sock")
-    , SERVER_PATH = Abs("~/.plutonium/shell/main.sock")
-    ;
-
-if (IsThere(LAUNCHER_PATH)) {
-    Fs.unlinkSync(LAUNCHER_PATH);
-}
-
-var server = Messager.Server(LAUNCHER_PATH);
-server.on("ready", function () {
-    var main = Messager.Client(SERVER_PATH);
-    server.on("activateWindow", function () {
-        setTimeout(function () {
-            app.mainWindow.focus();
-        }, 0);
-    });
-    main.send("launcherReady");
-});
-
 var app = Electronify(__dirname + "/../index.html", {
-     width: 200
+     width: 200//500
    , height: 800
    , resizable: false
    , y: 10
    , x: 35
    , frame: false
    , "skip-taskbar": true
-   , type: "desktop"
-//   , "always-on-top": true
+   , "always-on-top": true
    , transparent: true
+});
+
+//app.on("ready", function () {
+//    app.mainWindow.openDevTools();
+//});
+
+var isZeroX = 0
+  , timer = null
+  ;
+
+Api.init(app);
+
+Gkm.events.on('mouse.moved', function(data) {
+    data = data[0].trim().split(",").map(Number);
+    if (data[0] === 0) {
+        if (++isZeroX === 10) {
+            Api.show();
+        }
+    }  else {
+        isZeroX = 0;
+    }
+    console.log(data);
 });

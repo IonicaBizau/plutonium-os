@@ -1,5 +1,6 @@
 var Remote = require('remote')
   , Run = Remote.require("./run")
+  , Api = Remote.require("./api")
   ;
 
 $(window).load(function() {
@@ -62,6 +63,14 @@ $(window).load(function() {
       })
     }
   }
-
 });
 
+window.fnShow = function (fn) {
+    $("html").hide().fadeIn(fn);
+};
+
+$(document).on("mouseleave", function () {
+//    $("html").fadeOut(function () {
+        Api.hide();
+ //   });
+});
